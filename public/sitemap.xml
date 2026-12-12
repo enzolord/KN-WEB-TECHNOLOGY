@@ -121,6 +121,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://knwebtechnology.com/projets/hcfce-diaspora</loc>
+    <lastmod>2026-10-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://knwebtechnology.com/projets/empire-longrich</loc>
     <lastmod>2026-10-12</lastmod>
     <changefreq>monthly</changefreq>
