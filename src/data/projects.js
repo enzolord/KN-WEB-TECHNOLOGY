@@ -4,6 +4,7 @@ import ecohabitat from '../assets/images/projets/ecohabitat.webp';
 import delicesEdea from '../assets/images/projets/les-delices-d-edea.webp';
 import poussinSarl from '../assets/images/projets/poussin-sarl.webp';
 import ousmashe from '../assets/images/projets/ousmashe.webp';
+import hcfce from '../assets/images/projets/hcfce-diaspora.webp';
 
 export const projectCategories = [
   { id: 'all', label: 'Tous' },
@@ -23,6 +24,31 @@ export const CATEGORY_TO_SERVICE = {
 };
 
 export const projects = [
+  {
+    id: 7,
+    slug: 'hcfce-diaspora',
+    title: 'HCFCED — Femmes Cheffes d\'Entreprise de la Diaspora',
+    category: 'web',
+    featured: true,
+    tagline: 'Association · Site Web + tableau de bord',
+    description:
+      "Refonte complète du site d'un réseau de femmes entrepreneures : diaporama plein écran, annuaire des membres, agenda, adhésion en ligne avec justificatif de paiement, dons, et un tableau de bord sécurisé pour tout gérer sans toucher au code.",
+    image: hcfce,
+    gallery: [
+      hcfce,
+      '/seed-images/hcfce/accueil.webp',
+      '/seed-images/hcfce/a-propos.webp',
+      '/seed-images/hcfce/evenements.webp',
+      '/seed-images/hcfce/annuaire.webp',
+      '/seed-images/hcfce/adhesion.webp',
+    ],
+    link: 'https://hcfce-diaspora.fr',
+    problem:
+      "Le Haut Conseil des Femmes Cheffes d'Entreprise de la Diaspora gérait ses adhésions par formulaire Google, ses événements et ses membres sur WhatsApp, sans site à la hauteur de son image ni outil pour mettre à jour son contenu. Le public, d'une quarantaine d'années en moyenne, avait besoin d'un site lisible et rassurant.",
+    solution:
+      "Un site chic et lisible : accueil en plein écran avec photos et vidéos des membres, annuaire avec une page par membre, départements, agenda 2026-2027 avec export calendrier, adhésion en étapes sur téléphone avec règlement intérieur, virement et capture du paiement, page de dons. Un tableau de bord avec rôles et double authentification permet à l'équipe de tout modifier et de valider les paiements. Site pré-rendu pour Google et nom de domaine relié.",
+    tags: ['Site Web', 'Association', 'Tableau de bord', 'Supabase', 'Adhésion en ligne'],
+  },
   {
     id: 1,
     slug: 'empire-longrich',
