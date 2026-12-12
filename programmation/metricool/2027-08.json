@@ -1,0 +1,1005 @@
+{
+ "brandId": "8792498",
+ "posts": [
+  {
+   "id": "2027-08-01",
+   "date": "2027-08-02T13:30:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-01.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-02T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "🎒 La rentrée se prépare en AOÛT, pas la veille.\n\nÉtudiants, parents, écoles, entreprises : ce mois-ci, nous vous aidons à être visibles, à vous organiser et à démarrer septembre sereinement.\n\n👉 Abonnez-vous pour suivre nos conseils rentrée.\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #Rentree2027",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-01.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-02T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "🎒 La rentrée se prépare en AOÛT, pas la veille.\n\nÉtudiants, parents, écoles, entreprises : ce mois-ci, nous vous aidons à être visibles, à vous organiser et à démarrer septembre sereinement.\n\n👉 Abonnez-vous pour suivre nos conseils rentrée.",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-02",
+   "date": "2027-08-04T13:30:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-02.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-04T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "🎓 Vous êtes étudiant(e) et vous vendez déjà un peu (cours, pâtisserie, mode, services) ? Passez au niveau supérieur cette rentrée !\n\nLancez votre activité en ligne en 4 étapes :\n1️⃣ un nom et un logo simple, pour qu'on vous reconnaisse\n2️⃣ WhatsApp Business configuré : catalogue et réponses rapides\n3️⃣ une page ou un mini-site, votre vitrine à partager partout\n4️⃣ une publication par semaine, sans exception\n\nPetit budget ? On adapte une formule de démarrage à votre projet.\n\n👉 Écrivez « ETUDIANT » au +237 672 173 778\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #Etudiants #JeunesEntrepreneurs",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-02.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-04T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "🎓 Vous êtes étudiant(e) et vous vendez déjà un peu (cours, pâtisserie, mode, services) ? Passez au niveau supérieur cette rentrée !\n\nLancez votre activité en ligne en 4 étapes :\n1️⃣ un nom et un logo simple, pour qu'on vous reconnaisse\n2️⃣ WhatsApp Business configuré : catalogue et réponses rapides\n3️⃣ une page ou un mini-site, votre vitrine à partager partout\n4️⃣ une publication par semaine, sans exception\n\nPetit budget ? On adapte une formule de démarrage à votre projet.\n\n👉 Écrivez « ETUDIANT » sur WhatsApp (bouton « Contacter » de notre fiche ou knwebtechnology.com)",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-03",
+   "date": "2027-08-06T19:30:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": true,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-03.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-06T19:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "🏫 PACK RENTRÉE DIGITALE pour les écoles, instituts et centres de formation !\n\nLes parents et les étudiants vous cherchent en ligne MAINTENANT. Soyez prêts avec :\n✅ un site clair : formations, niveaux, frais, calendrier\n✅ un formulaire d'inscription en ligne (avec paiement Mobile Money si vous le souhaitez)\n✅ WhatsApp Business configuré pour répondre vite aux parents\n✅ votre fiche Google à jour, avec photos de l'établissement\n\n[À COMPLÉTER : prix ou conditions du pack]\n\n👉 Écrivez « ECOLE » au +237 672 173 778\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #Ecoles #Rentree #SiteWeb",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": true,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-03.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-06T19:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "🏫 PACK RENTRÉE DIGITALE pour les écoles, instituts et centres de formation !\n\nLes parents et les étudiants vous cherchent en ligne MAINTENANT. Soyez prêts avec :\n✅ un site clair : formations, niveaux, frais, calendrier\n✅ un formulaire d'inscription en ligne (avec paiement Mobile Money si vous le souhaitez)\n✅ WhatsApp Business configuré pour répondre vite aux parents\n✅ votre fiche Google à jour, avec photos de l'établissement\n\n[À COMPLÉTER : prix ou conditions du pack]\n\n👉 Écrivez « ECOLE » sur WhatsApp (bouton « Contacter » de notre fiche ou knwebtechnology.com)",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-04",
+   "date": "2027-08-07T11:00:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-04.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-07T11:00:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "📊 SONDAGE : pour la rentrée, votre entreprise a surtout besoin…\n\nA 🌐 d'un site à jour\nB 📍 de plus de visibilité sur Google\nC 🎨 d'une nouvelle image (logo, visuels)\nD 🛒 de vendre en ligne\n\nVotez en commentaire 👇 On consacrera nos conseils de septembre à la réponse gagnante.\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #Sondage #Rentree",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-04.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-07T11:00:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "📊 SONDAGE : pour la rentrée, votre entreprise a surtout besoin…\n\nA 🌐 d'un site à jour\nB 📍 de plus de visibilité sur Google\nC 🎨 d'une nouvelle image (logo, visuels)\nD 🛒 de vendre en ligne\n\nVotez en commentaire 👇 On consacrera nos conseils de septembre à la réponse gagnante.",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-05",
+   "date": "2027-08-09T13:30:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-05.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-09T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "🏫 Écoles, instituts, centres de formation : les parents vous cherchent sur Internet… MAINTENANT.\n\nCe qu'ils veulent trouver sur votre site :\n✅ les formations et les niveaux\n✅ les frais et le calendrier d'inscription\n✅ des photos de l'établissement\n✅ un contact WhatsApp pour poser leurs questions\n\nPas de site = des parents qui choisissent l'école d'à côté.\n\n👉 Il est encore temps d'être en ligne pour les inscriptions.\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #Ecoles #Inscriptions #SiteWeb",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-05.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-09T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "🏫 Écoles, instituts, centres de formation : les parents vous cherchent sur Internet… MAINTENANT.\n\nCe qu'ils veulent trouver sur votre site :\n✅ les formations et les niveaux\n✅ les frais et le calendrier d'inscription\n✅ des photos de l'établissement\n✅ un contact WhatsApp pour poser leurs questions\n\nPas de site = des parents qui choisissent l'école d'à côté.\n\n👉 Il est encore temps d'être en ligne pour les inscriptions.",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-06",
+   "date": "2027-08-11T13:30:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-06.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-11T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "💻 5 logiciels GRATUITS indispensables pour étudier :\n\n📄 LibreOffice : traitement de texte, tableur, présentations\n☁️ Google Docs et Drive : travailler en groupe, sauvegarder\n🎨 Canva : exposés et affiches qui claquent\n📚 Zotero : gérer ses sources et sa bibliographie\n🛡️ Microsoft Defender : la protection intégrée à Windows (à garder à jour)\n\n🔁 Partagez à un étudiant !\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #Etudiants #LogicielsGratuits",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-06.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-11T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "💻 5 logiciels GRATUITS indispensables pour étudier :\n\n📄 LibreOffice : traitement de texte, tableur, présentations\n☁️ Google Docs et Drive : travailler en groupe, sauvegarder\n🎨 Canva : exposés et affiches qui claquent\n📚 Zotero : gérer ses sources et sa bibliographie\n🛡️ Microsoft Defender : la protection intégrée à Windows (à garder à jour)\n\n🔁 Partagez à un étudiant !",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-07",
+   "date": "2027-08-13T19:30:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-07.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-13T19:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "📝 Rentrée = files d'attente au secrétariat, dossiers incomplets, reçus égarés… Et si tout se faisait en ligne ?\n\nAvec un formulaire d'inscription sur le site de votre établissement :\n1️⃣ le parent remplit le formulaire depuis son téléphone\n2️⃣ il joint les documents (photo, bulletins, pièces)\n3️⃣ il paie les frais par Mobile Money\n4️⃣ vous recevez un dossier complet, classé automatiquement\n\nMoins de papier, moins d'attente, des parents rassurés.\n\n👉 Écrivez « ECOLE » au +237 672 173 778\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #Ecoles #InscriptionsEnLigne #MobileMoney",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-07.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-13T19:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "📝 Rentrée = files d'attente au secrétariat, dossiers incomplets, reçus égarés… Et si tout se faisait en ligne ?\n\nAvec un formulaire d'inscription sur le site de votre établissement :\n1️⃣ le parent remplit le formulaire depuis son téléphone\n2️⃣ il joint les documents (photo, bulletins, pièces)\n3️⃣ il paie les frais par Mobile Money\n4️⃣ vous recevez un dossier complet, classé automatiquement\n\nMoins de papier, moins d'attente, des parents rassurés.\n\n👉 Écrivez « ECOLE » sur WhatsApp (bouton « Contacter » de notre fiche ou knwebtechnology.com)",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-08",
+   "date": "2027-08-14T11:00:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-08.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-14T11:00:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "🕊️ Bonne fête de l'Assomption à toutes celles et ceux qui la célèbrent.\n\nUn week-end de paix et de partage en famille, avant la dernière ligne droite vers la rentrée. 🤍\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #Assomption #15Aout",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-08.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-14T11:00:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "🕊️ Bonne fête de l'Assomption à toutes celles et ceux qui la célèbrent.\n\nUn week-end de paix et de partage en famille, avant la dernière ligne droite vers la rentrée. 🤍",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-09",
+   "date": "2027-08-16T13:30:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-09.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-16T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "👨‍👩‍👧 Vos enfants passent du temps en ligne pendant les vacances ? 5 réflexes de protection :\n\n1️⃣ Activez le contrôle parental (Google Family Link, Microsoft Family)\n2️⃣ Gardez les écrans dans une pièce commune\n3️⃣ Expliquez-leur de ne jamais partager d'infos personnelles\n4️⃣ Fixez des horaires d'écran ensemble\n5️⃣ Restez à l'écoute : qu'ils puissent tout vous dire\n\n🔁 Partagez à d'autres parents.\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #ControleParental #Enfants",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-09.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-16T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "👨‍👩‍👧 Vos enfants passent du temps en ligne pendant les vacances ? 5 réflexes de protection :\n\n1️⃣ Activez le contrôle parental (Google Family Link, Microsoft Family)\n2️⃣ Gardez les écrans dans une pièce commune\n3️⃣ Expliquez-leur de ne jamais partager d'infos personnelles\n4️⃣ Fixez des horaires d'écran ensemble\n5️⃣ Restez à l'écoute : qu'ils puissent tout vous dire\n\n🔁 Partagez à d'autres parents.",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-10",
+   "date": "2027-08-18T13:30:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-10.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-18T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "🏫 La rentrée approche à grands pas ! Votre établissement est-il prêt à recevoir les inscriptions en ligne ?\n\nIl vous suffit de nous dire :\n🏫 le type d'établissement\n📚 le nombre de formations\n🌐 si vous avez déjà un site\n\nEt nous vous envoyons une proposition claire, avec site, inscriptions en ligne et WhatsApp Business.\n\n👉 Écrivez « ECOLE » au +237 672 173 778\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #Ecoles #Rentree",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-10.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-18T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "🏫 La rentrée approche à grands pas ! Votre établissement est-il prêt à recevoir les inscriptions en ligne ?\n\nIl vous suffit de nous dire :\n🏫 le type d'établissement\n📚 le nombre de formations\n🌐 si vous avez déjà un site\n\nEt nous vous envoyons une proposition claire, avec site, inscriptions en ligne et WhatsApp Business.\n\n👉 Écrivez « ECOLE » sur WhatsApp (bouton « Contacter » de notre fiche ou knwebtechnology.com)",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-11",
+   "date": "2027-08-20T19:30:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-11.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-20T19:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "🎨 Rentrée = nouvelles offres, nouvelles inscriptions… et besoin de supports qui donnent envie !\n\nNous créons vos supports, à votre image :\n📄 flyers pour vos offres et inscriptions\n🪧 kakémonos et affiches pour l'accueil\n📱 visuels pour vos réseaux et statuts WhatsApp\n🪪 cartes de visite avec QR code\n\nTous cohérents avec votre logo et vos couleurs. Fichiers prêts à imprimer ou à publier.\n\n👉 Écrivez « DESIGN » au +237 672 173 778\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #Design #SupportsDeCommunication #Rentree",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-11.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-20T19:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "🎨 Rentrée = nouvelles offres, nouvelles inscriptions… et besoin de supports qui donnent envie !\n\nNous créons vos supports, à votre image :\n📄 flyers pour vos offres et inscriptions\n🪧 kakémonos et affiches pour l'accueil\n📱 visuels pour vos réseaux et statuts WhatsApp\n🪪 cartes de visite avec QR code\n\nTous cohérents avec votre logo et vos couleurs. Fichiers prêts à imprimer ou à publier.\n\n👉 Écrivez « DESIGN » sur WhatsApp (bouton « Contacter » de notre fiche ou knwebtechnology.com)",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-12",
+   "date": "2027-08-21T11:00:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-12.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-21T11:00:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "VRAI ou FAUX ? 🤔\n« Un site web, c'est pour les grandes entreprises. »\n\n👉 FAUX.\n\nC'est souvent la PETITE entreprise qui y gagne le plus. Avec un site clair et pro :\n✅ elle paraît aussi sérieuse qu'une grande\n✅ elle est trouvée sur Google, même quand elle est fermée\n✅ elle rassure les clients qui ne la connaissent pas encore\n\nUn site peut démarrer petit, et grandir avec vous.\n\nVous en pensez quoi ? Dites-le en commentaire 👇\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #SiteWeb #VraiOuFaux",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-12.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-21T11:00:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "VRAI ou FAUX ? 🤔\n« Un site web, c'est pour les grandes entreprises. »\n\n👉 FAUX.\n\nC'est souvent la PETITE entreprise qui y gagne le plus. Avec un site clair et pro :\n✅ elle paraît aussi sérieuse qu'une grande\n✅ elle est trouvée sur Google, même quand elle est fermée\n✅ elle rassure les clients qui ne la connaissent pas encore\n\nUn site peut démarrer petit, et grandir avec vous.\n\nVous en pensez quoi ? Dites-le en commentaire 👇",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-13",
+   "date": "2027-08-23T13:30:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-13.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-23T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "💼 La rentrée, ce n'est pas que pour les écoles. Pour votre entreprise aussi !\n\n4 priorités pour septembre :\n🎯 fixer 1 objectif clair pour le dernier trimestre\n🌐 mettre à jour votre site et votre fiche Google\n📅 planifier vos publications jusqu'à décembre\n🤖 automatiser une tâche répétitive avant le rush de fin d'année\n\n👉 Besoin d'aide pour l'un des 4 ? Écrivez-nous.\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #RentreePro #Strategie",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-13.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-23T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "💼 La rentrée, ce n'est pas que pour les écoles. Pour votre entreprise aussi !\n\n4 priorités pour septembre :\n🎯 fixer 1 objectif clair pour le dernier trimestre\n🌐 mettre à jour votre site et votre fiche Google\n📅 planifier vos publications jusqu'à décembre\n🤖 automatiser une tâche répétitive avant le rush de fin d'année\n\n👉 Besoin d'aide pour l'un des 4 ? Écrivez-nous.",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-14",
+   "date": "2027-08-25T13:30:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-14.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-25T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "💜 KN WEB & TECHNOLOGY, en un coup d'œil :\n\n🌐 Sites web : vitrines, boutiques, réservations\n🎨 Identité visuelle : logos, couleurs, supports\n📍 Visibilité : Google, Google Maps, réseaux\n🛒 E-commerce & IA : boutiques en ligne, paiement Mobile Money, automatisation\n\nUn seul partenaire pour tout votre digital. Et une seule question : par quoi on commence ? 😉\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #NosServices",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-14.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-25T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "💜 KN WEB & TECHNOLOGY, en un coup d'œil :\n\n🌐 Sites web : vitrines, boutiques, réservations\n🎨 Identité visuelle : logos, couleurs, supports\n📍 Visibilité : Google, Google Maps, réseaux\n🛒 E-commerce & IA : boutiques en ligne, paiement Mobile Money, automatisation\n\nUn seul partenaire pour tout votre digital. Et une seule question : par quoi on commence ? 😉",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-15",
+   "date": "2027-08-27T19:30:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-15.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-27T19:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "🤝 « Et après la mise en ligne, je fais comment ? »\n\nChez KN WEB & TECHNOLOGY, on ne vous laisse pas seul avec votre site :\n✅ une formation à la prise en main (modifier un texte, un prix, une photo)\n✅ un guide simple, en vidéo, à revoir quand vous voulez\n✅ une assistance par WhatsApp\n✅ un suivi après la mise en ligne pour améliorer les résultats\n\nAvant, pendant et après : nous restons à vos côtés.\n\n👉 Écrivez « PROJET » au +237 672 173 778\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #Accompagnement #SiteWeb",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-15.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-27T19:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "🤝 « Et après la mise en ligne, je fais comment ? »\n\nChez KN WEB & TECHNOLOGY, on ne vous laisse pas seul avec votre site :\n✅ une formation à la prise en main (modifier un texte, un prix, une photo)\n✅ un guide simple, en vidéo, à revoir quand vous voulez\n✅ une assistance par WhatsApp\n✅ un suivi après la mise en ligne pour améliorer les résultats\n\nAvant, pendant et après : nous restons à vos côtés.\n\n👉 Écrivez « PROJET » sur WhatsApp (bouton « Contacter » de notre fiche ou knwebtechnology.com)",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-16",
+   "date": "2027-08-28T11:00:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-16.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-28T11:00:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "🧠 Quiz du week-end : êtes-vous prêt pour la rentrée ?\n\n☐ Votre site est à jour\n☐ Vos fichiers importants sont sauvegardés\n☐ Votre fiche Google est complète\n☐ Vos visuels de rentrée sont prêts\n☐ Votre planning de septembre est fait\n\nScore en commentaire 👇\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #Quiz #Rentree",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-16.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-28T11:00:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "🧠 Quiz du week-end : êtes-vous prêt pour la rentrée ?\n\n☐ Votre site est à jour\n☐ Vos fichiers importants sont sauvegardés\n☐ Votre fiche Google est complète\n☐ Vos visuels de rentrée sont prêts\n☐ Votre planning de septembre est fait\n\nScore en commentaire 👇",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-17",
+   "date": "2027-08-30T13:30:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-17.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-30T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "🎯 Septembre à décembre : le trimestre le plus important de l'année pour beaucoup d'entreprises.\n\nFixez votre objectif en 4 étapes :\n1️⃣ Un chiffre précis (ventes, clients, contacts)\n2️⃣ Une date limite\n3️⃣ 3 actions concrètes pour y arriver\n4️⃣ Un point chaque vendredi pour suivre\n\nUn objectif écrit a beaucoup plus de chances d'être atteint. ✍️\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #Objectifs #Strategie",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-17.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-08-30T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "🎯 Septembre à décembre : le trimestre le plus important de l'année pour beaucoup d'entreprises.\n\nFixez votre objectif en 4 étapes :\n1️⃣ Un chiffre précis (ventes, clients, contacts)\n2️⃣ Une date limite\n3️⃣ 3 actions concrètes pour y arriver\n4️⃣ Un point chaque vendredi pour suivre\n\nUn objectif écrit a beaucoup plus de chances d'être atteint. ✍️",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-18",
+   "date": "2027-09-01T13:30:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-18.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-09-01T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "🚀 Septembre, c'est la rentrée des entreprises aussi.\n\nIl nous reste quelques créneaux pour démarrer :\n🌐 votre site web\n🎨 votre identité visuelle\n📍 votre visibilité Google\n\n…et être prêts pour la fin d'année, la période la plus commerciale.\n\n👉 Réservez votre créneau : +237 672 173 778\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #Rentree #CreationSiteWeb",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-18.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-09-01T13:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "🚀 Septembre, c'est la rentrée des entreprises aussi.\n\nIl nous reste quelques créneaux pour démarrer :\n🌐 votre site web\n🎨 votre identité visuelle\n📍 votre visibilité Google\n\n…et être prêts pour la fin d'année, la période la plus commerciale.\n\n👉 Réservez votre créneau : écrivez-nous sur WhatsApp",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-19",
+   "date": "2027-09-03T19:30:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-19.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-09-03T19:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "📅 Septembre, rentrée, Black Friday, Noël, fin d'année… Le dernier trimestre est le plus chargé. Et vos réseaux ?\n\nNous préparons vos contenus de septembre à décembre :\n✅ un calendrier avec tous les temps forts\n✅ des visuels à vos couleurs\n✅ les textes et légendes rédigés\n✅ une série spéciale fêtes de fin d'année\n\nVous restez visible tout le trimestre, sans y passer vos soirées.\n\n👉 Écrivez « CONTENU » au +237 672 173 778\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #CreationDeContenu #ReseauxSociaux",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-19.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-09-03T19:30:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "📅 Septembre, rentrée, Black Friday, Noël, fin d'année… Le dernier trimestre est le plus chargé. Et vos réseaux ?\n\nNous préparons vos contenus de septembre à décembre :\n✅ un calendrier avec tous les temps forts\n✅ des visuels à vos couleurs\n✅ les textes et légendes rédigés\n✅ une série spéciale fêtes de fin d'année\n\nVous restez visible tout le trimestre, sans y passer vos soirées.\n\n👉 Écrivez « CONTENU » sur WhatsApp (bouton « Contacter » de notre fiche ou knwebtechnology.com)",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  },
+  {
+   "id": "2027-08-20",
+   "date": "2027-09-04T11:00:00+02:00",
+   "reseaux_sociaux": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-20.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-09-04T11:00:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "facebook"
+     },
+     {
+      "network": "instagram"
+     }
+    ],
+    "text": "🎒 Petit moment nostalgie du week-end :\n\nQuel est votre meilleur (ou pire 😅) souvenir de rentrée des classes ?\n\nLes cahiers neufs ? Le nouveau cartable ? Le premier jour stressant ?\n\nRacontez en commentaire 👇\n\n#KNWebTechnology #Cameroun #EntrepreneursCamerounais #PME #TransformationDigitale #Rentree #Souvenirs",
+    "facebookData": {
+     "type": "POST"
+    },
+    "instagramData": {
+     "type": "POST"
+    }
+   },
+   "google": {
+    "autoPublish": true,
+    "draft": false,
+    "media": [
+     "https://raw.githubusercontent.com/enzolord/KN-WEB-TECHNOLOGY/campagne-visuels/flyers/2027-08/2027-08-20.jpg"
+    ],
+    "publicationDate": {
+     "dateTime": "2027-09-04T11:00:00",
+     "timezone": "Europe/Paris"
+    },
+    "providers": [
+     {
+      "network": "gmb"
+     }
+    ],
+    "text": "🎒 Petit moment nostalgie du week-end :\n\nQuel est votre meilleur (ou pire 😅) souvenir de rentrée des classes ?\n\nLes cahiers neufs ? Le nouveau cartable ? Le premier jour stressant ?\n\nRacontez en commentaire 👇",
+    "gmbData": {
+     "type": "publication"
+    }
+   }
+  }
+ ]
+}
