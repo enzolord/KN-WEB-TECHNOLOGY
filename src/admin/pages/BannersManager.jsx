@@ -1,7 +1,11 @@
-import { useState } from 'react';
-import { FaPlus, FaPenToSquare, FaTrash } from 'react-icons/fa6';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { FaPlus, FaPenToSquare, FaTrash, FaCopy } from 'react-icons/fa6';
 import { useAdminCollection } from '../useAdminCollection';
 import Modal from '../components/Modal';
+import { ListToolbar, VISIBILITY_OPTIONS } from '../components/ui';
+import { useListFilter, visibilityFilters } from '../useListFilter';
+import { useConfirmDelete } from '../components/Feedback';
 import ImageUploadField from '../components/ImageUploadField';
 
 const PLACEMENTS = [
@@ -45,10 +49,13 @@ function statusOf(row) {
 }
 
 export default function BannersManager() {
-  const { rows, loading, create, update, remove } = useAdminCollection('banners', {
+  const { rows, loading, toggle, duplicate, create, update, remove } = useAdminCollection('banners', {
     orderBy: 'created_at',
     ascending: false,
   });
+  const list = useListFilter(rows, { fields: ['title', 'subtitle', 'cta_label'], filters: visibilityFilters });
+  const confirmDelete = useConfirmDelete();
+  const [params, setParams] = useSearchParams();
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(emptyForm);
@@ -84,9 +91,22 @@ export default function BannersManager() {
   };
 
   const onDelete = async (row) => {
-    if (!window.confirm(`Supprimer la bannière « ${row.title} » ?`)) return;
+    if (!(await confirmDelete(`Supprimer la bannière « ${row.title} » ?`))) return;
     await remove(row.id);
   };
+
+  // Ouverture directe depuis le menu « Nouveau » (?new=1) ou la recherche (?edit=id).
+  useEffect(() => {
+    if (loading) return;
+    const id = params.get('edit');
+    if (params.get('new')) openCreate();
+    else if (id) {
+      const r = rows.find((x) => String(x.id) === id);
+      if (r) openEdit(r);
+    }
+    if (params.get('new') || id) setParams({}, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, params]);
 
   return (
     <div>
@@ -101,10 +121,11 @@ export default function BannersManager() {
           Une bannière ne s'affiche sur le site que si elle est <strong>active</strong> et que la date du
           jour se trouve entre son <strong>début</strong> et sa <strong>fin</strong>.
         </p>
+        <ListToolbar list={list} options={VISIBILITY_OPTIONS} placeholder="Rechercher une bannière…" />
         {loading ? (
           <p className="admin-empty">Chargement…</p>
-        ) : rows.length === 0 ? (
-          <p className="admin-empty">Aucune bannière pour le moment.</p>
+        ) : list.filtered.length === 0 ? (
+          <p className="admin-empty">{rows.length ? 'Aucun résultat pour cette recherche.' : 'Aucune bannière pour le moment.'}</p>
         ) : (
           <div className="admin-table-wrap">
             <table className="admin-table">
@@ -118,7 +139,7 @@ export default function BannersManager() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row) => {
+                {list.filtered.map((row) => {
                   const st = statusOf(row);
                   return (
                     <tr key={row.id}>
@@ -136,6 +157,9 @@ export default function BannersManager() {
                       </td>
                       <td>
                         <div className="admin-row-actions">
+                          <button className="admin-icon-btn" onClick={() => duplicate(row)} title="Dupliquer" aria-label="Dupliquer">
+                            <FaCopy size={12} />
+                          </button>
                           <button className="admin-icon-btn" onClick={() => openEdit(row)}>
                             <FaPenToSquare size={13} />
                           </button>

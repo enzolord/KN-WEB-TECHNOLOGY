@@ -1,12 +1,19 @@
-import { useState } from 'react';
-import { FaPlus, FaPenToSquare, FaTrash, FaArrowUp, FaArrowDown } from 'react-icons/fa6';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { FaPlus, FaPenToSquare, FaTrash, FaArrowUp, FaArrowDown, FaCopy } from 'react-icons/fa6';
 import { useAdminCollection } from '../useAdminCollection';
 import Modal from '../components/Modal';
+import { ListToolbar, VisibilityToggle, VISIBILITY_OPTIONS } from '../components/ui';
+import { useListFilter, visibilityFilters } from '../useListFilter';
+import { useConfirmDelete } from '../components/Feedback';
 
 const emptyForm = { question: '', answer: '', is_active: true };
 
 export default function FaqManager() {
-  const { rows, loading, create, update, remove, moveUp, moveDown } = useAdminCollection('faqs');
+  const { rows, loading, toggle, duplicate, create, update, remove, moveUp, moveDown } = useAdminCollection('faqs');
+  const list = useListFilter(rows, { fields: ['question', 'answer'], filters: visibilityFilters });
+  const confirmDelete = useConfirmDelete();
+  const [params, setParams] = useSearchParams();
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(emptyForm);
@@ -37,9 +44,22 @@ export default function FaqManager() {
   };
 
   const onDelete = async (row) => {
-    if (!window.confirm('Supprimer cette question ?')) return;
+    if (!(await confirmDelete('Supprimer cette question ?'))) return;
     await remove(row.id);
   };
+
+  // Ouverture directe depuis le menu « Nouveau » (?new=1) ou la recherche (?edit=id).
+  useEffect(() => {
+    if (loading) return;
+    const id = params.get('edit');
+    if (params.get('new')) openCreate();
+    else if (id) {
+      const r = rows.find((x) => String(x.id) === id);
+      if (r) openEdit(r);
+    }
+    if (params.get('new') || id) setParams({}, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, params]);
 
   return (
     <div>
@@ -50,10 +70,11 @@ export default function FaqManager() {
             <FaPlus size={12} /> Nouvelle question
           </button>
         </div>
+        <ListToolbar list={list} options={VISIBILITY_OPTIONS} placeholder="Rechercher une question…" />
         {loading ? (
           <p className="admin-empty">Chargement…</p>
-        ) : rows.length === 0 ? (
-          <p className="admin-empty">Aucune question pour le moment.</p>
+        ) : list.filtered.length === 0 ? (
+          <p className="admin-empty">{rows.length ? 'Aucun résultat pour cette recherche.' : 'Aucune question pour le moment.'}</p>
         ) : (
           <div className="admin-table-wrap">
             <table className="admin-table">
@@ -65,21 +86,22 @@ export default function FaqManager() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row, i) => (
+                {list.filtered.map((row, i) => (
                   <tr key={row.id}>
                     <td style={{ maxWidth: 480 }}>{row.question}</td>
                     <td>
-                      <span className={`admin-badge ${row.is_active ? 'ok' : 'off'}`}>
-                        {row.is_active ? 'Visible' : 'Masquée'}
-                      </span>
+                      <VisibilityToggle active={row.is_active} onToggle={() => toggle(row)} />
                     </td>
                     <td>
                       <div className="admin-row-actions">
-                        <button className="admin-icon-btn" onClick={() => moveUp(row.id)} disabled={i === 0}>
+                        <button className="admin-icon-btn" onClick={() => moveUp(row.id)} disabled={list.isFiltering || i === 0}>
                           <FaArrowUp size={12} />
                         </button>
-                        <button className="admin-icon-btn" onClick={() => moveDown(row.id)} disabled={i === rows.length - 1}>
+                        <button className="admin-icon-btn" onClick={() => moveDown(row.id)} disabled={list.isFiltering || i === list.filtered.length - 1}>
                           <FaArrowDown size={12} />
+                        </button>
+                        <button className="admin-icon-btn" onClick={() => duplicate(row)} title="Dupliquer" aria-label="Dupliquer">
+                          <FaCopy size={12} />
                         </button>
                         <button className="admin-icon-btn" onClick={() => openEdit(row)}>
                           <FaPenToSquare size={13} />

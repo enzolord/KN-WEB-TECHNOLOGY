@@ -1,3 +1,4 @@
+import { useToast } from '../components/Feedback';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { FaArrowLeft, FaFloppyDisk } from 'react-icons/fa6';
@@ -45,6 +46,7 @@ export default function BlogEditor() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [slugTouched, setSlugTouched] = useState(false);
+  const toast = useToast();
 
   useEffect(() => {
     if (isNew) return;
@@ -84,17 +86,38 @@ export default function BlogEditor() {
       };
       if (isNew) {
         const row = await insertRow('articles', payload);
+        toast.success(payload.status === 'published' ? 'Article publié' : 'Brouillon enregistré');
         navigate(`/admin/blog/${row.id}`, { replace: true });
       } else {
         await updateRow('articles', id, payload);
-        setForm((f) => ({ ...f, ...payload }));
+        setForm((f) => ({ ...f, ...payload, published_at: toLocalInput(payload.published_at) }));
+        toast.success(
+          payload.status !== 'published'
+            ? 'Brouillon enregistré'
+            : new Date(payload.published_at) > new Date()
+              ? 'Article programmé'
+              : 'Article enregistré et en ligne'
+        );
       }
     } catch (err) {
       setError(err.message);
+      toast.error(/duplicate|23505/i.test(err.message) ? 'Ce slug (adresse) est déjà utilisé par un autre article.' : `Erreur : ${err.message}`);
     } finally {
       setSaving(false);
     }
   };
+
+  // Ctrl+S / ⌘S : enregistrer sans quitter l'éditeur.
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        if (!saving && form.title) onSave();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
   if (loading) return <p className="admin-empty">Chargement…</p>;
 

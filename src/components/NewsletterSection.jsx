@@ -1,11 +1,11 @@
 import { useState } from 'react';
+import { subscribeNewsletter } from '../lib/newsletter';
 import { FaArrowRight, FaCheck } from 'react-icons/fa6';
 import Reveal from './Reveal';
 import Rich from '../i18n/Rich';
 import { useT } from '../i18n/LanguageContext';
 import './NewsletterSection.css';
 
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgobryya';
 
 export default function NewsletterSection() {
   const [name, setName] = useState('');
@@ -18,12 +18,8 @@ export default function NewsletterSection() {
     if (!email) return;
     setStatus('sending');
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, _subject: 'Nouvelle inscription newsletter — KN WEB & TECHNOLOGY' }),
-      });
-      if (res.ok) {
+      const ok = await subscribeNewsletter({ email, name, source: 'section' });
+      if (ok) {
         setStatus('done');
         setName('');
         setEmail('');

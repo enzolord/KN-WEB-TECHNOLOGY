@@ -1,3 +1,4 @@
+import { getCountry } from '../lib/geo';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 /**
@@ -89,25 +90,13 @@ export function CurrencyProvider({ children }) {
       }
     };
 
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 2500);
-    fetch('/api/geo', { signal: controller.signal, headers: { accept: 'application/json' } })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        const country = data && typeof data.country === 'string' ? data.country.toUpperCase() : null;
-        if (country && /^[A-Z]{2}$/.test(country) && country !== 'XX') {
-          finish(AFRICA.has(country) ? 'XAF' : 'EUR');
-        } else {
-          finish(currencyFromTimezone());
-        }
-      })
-      .catch(() => finish(currencyFromTimezone()))
-      .finally(() => clearTimeout(timer));
+    getCountry().then((country) => {
+      if (country) finish(AFRICA.has(country) ? 'XAF' : 'EUR');
+      else finish(currencyFromTimezone());
+    });
 
     return () => {
       cancelled = true;
-      clearTimeout(timer);
-      controller.abort();
     };
   }, [hasManualChoice]);
 

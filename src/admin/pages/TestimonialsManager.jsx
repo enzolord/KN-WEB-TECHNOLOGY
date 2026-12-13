@@ -1,13 +1,20 @@
-import { useState } from 'react';
-import { FaPlus, FaPenToSquare, FaTrash, FaArrowUp, FaArrowDown, FaStar } from 'react-icons/fa6';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { FaPlus, FaPenToSquare, FaTrash, FaArrowUp, FaArrowDown, FaStar, FaCopy } from 'react-icons/fa6';
 import { useAdminCollection } from '../useAdminCollection';
 import Modal from '../components/Modal';
+import { ListToolbar, VisibilityToggle, VISIBILITY_OPTIONS } from '../components/ui';
+import { useListFilter, visibilityFilters } from '../useListFilter';
+import { useConfirmDelete } from '../components/Feedback';
 import ImageUploadField from '../components/ImageUploadField';
 
 const emptyForm = { author_name: '', author_role: '', photo_url: '', message: '', rating: 5, is_active: true };
 
 export default function TestimonialsManager() {
-  const { rows, loading, create, update, remove, moveUp, moveDown } = useAdminCollection('testimonials');
+  const { rows, loading, toggle, duplicate, create, update, remove, moveUp, moveDown } = useAdminCollection('testimonials');
+  const list = useListFilter(rows, { fields: ['author_name', 'author_role', 'message'], filters: visibilityFilters });
+  const confirmDelete = useConfirmDelete();
+  const [params, setParams] = useSearchParams();
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(emptyForm);
@@ -38,9 +45,22 @@ export default function TestimonialsManager() {
   };
 
   const onDelete = async (row) => {
-    if (!window.confirm(`Supprimer le témoignage de "${row.author_name}" ?`)) return;
+    if (!(await confirmDelete(`Supprimer le témoignage de "${row.author_name}" ?`))) return;
     await remove(row.id);
   };
+
+  // Ouverture directe depuis le menu « Nouveau » (?new=1) ou la recherche (?edit=id).
+  useEffect(() => {
+    if (loading) return;
+    const id = params.get('edit');
+    if (params.get('new')) openCreate();
+    else if (id) {
+      const r = rows.find((x) => String(x.id) === id);
+      if (r) openEdit(r);
+    }
+    if (params.get('new') || id) setParams({}, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, params]);
 
   return (
     <div>
@@ -56,10 +76,11 @@ export default function TestimonialsManager() {
           "Exemple à remplacer" sont des exemples de démonstration — remplacez-les par de vrais retours dès
           que possible.
         </p>
+        <ListToolbar list={list} options={VISIBILITY_OPTIONS} placeholder="Rechercher un témoignage…" />
         {loading ? (
           <p className="admin-empty">Chargement…</p>
-        ) : rows.length === 0 ? (
-          <p className="admin-empty">Aucun témoignage pour le moment.</p>
+        ) : list.filtered.length === 0 ? (
+          <p className="admin-empty">{rows.length ? 'Aucun résultat pour cette recherche.' : 'Aucun témoignage pour le moment.'}</p>
         ) : (
           <div className="admin-table-wrap">
             <table className="admin-table">
@@ -73,7 +94,7 @@ export default function TestimonialsManager() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row, i) => (
+                {list.filtered.map((row, i) => (
                   <tr key={row.id}>
                     <td>{row.photo_url && <img src={row.photo_url} className="admin-table-thumb" alt="" />}</td>
                     <td>
@@ -90,21 +111,22 @@ export default function TestimonialsManager() {
                       )}
                     </td>
                     <td>
-                      <span className={`admin-badge ${row.is_active ? 'ok' : 'off'}`}>
-                        {row.is_active ? 'Visible' : 'Masqué'}
-                      </span>
+                      <VisibilityToggle active={row.is_active} onToggle={() => toggle(row)} />
                     </td>
                     <td>
                       <div className="admin-row-actions">
-                        <button className="admin-icon-btn" onClick={() => moveUp(row.id)} disabled={i === 0}>
+                        <button className="admin-icon-btn" onClick={() => moveUp(row.id)} disabled={list.isFiltering || i === 0}>
                           <FaArrowUp size={12} />
                         </button>
                         <button
                           className="admin-icon-btn"
                           onClick={() => moveDown(row.id)}
-                          disabled={i === rows.length - 1}
+                          disabled={list.isFiltering || i === list.filtered.length - 1}
                         >
                           <FaArrowDown size={12} />
+                        </button>
+                        <button className="admin-icon-btn" onClick={() => duplicate(row)} title="Dupliquer" aria-label="Dupliquer">
+                          <FaCopy size={12} />
                         </button>
                         <button className="admin-icon-btn" onClick={() => openEdit(row)}>
                           <FaPenToSquare size={13} />

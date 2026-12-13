@@ -1,7 +1,11 @@
-import { useState } from 'react';
-import { FaPlus, FaPenToSquare, FaTrash } from 'react-icons/fa6';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { FaPlus, FaPenToSquare, FaTrash, FaCopy } from 'react-icons/fa6';
 import { useAdminCollection } from '../useAdminCollection';
 import Modal from '../components/Modal';
+import { ListToolbar, VISIBILITY_OPTIONS } from '../components/ui';
+import { useListFilter, visibilityFilters } from '../useListFilter';
+import { useConfirmDelete } from '../components/Feedback';
 
 const emptyForm = { message: '', link_url: '', link_label: '', starts_at: '', ends_at: '', is_active: true };
 
@@ -21,10 +25,13 @@ function statusOf(row) {
 }
 
 export default function AnnouncementsManager() {
-  const { rows, loading, create, update, remove } = useAdminCollection('announcements', {
+  const { rows, loading, toggle, duplicate, create, update, remove } = useAdminCollection('announcements', {
     orderBy: 'created_at',
     ascending: false,
   });
+  const list = useListFilter(rows, { fields: ['message', 'link_label'], filters: visibilityFilters });
+  const confirmDelete = useConfirmDelete();
+  const [params, setParams] = useSearchParams();
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(emptyForm);
@@ -60,9 +67,22 @@ export default function AnnouncementsManager() {
   };
 
   const onDelete = async (row) => {
-    if (!window.confirm('Supprimer cette annonce ?')) return;
+    if (!(await confirmDelete('Supprimer cette annonce ?'))) return;
     await remove(row.id);
   };
+
+  // Ouverture directe depuis le menu « Nouveau » (?new=1) ou la recherche (?edit=id).
+  useEffect(() => {
+    if (loading) return;
+    const id = params.get('edit');
+    if (params.get('new')) openCreate();
+    else if (id) {
+      const r = rows.find((x) => String(x.id) === id);
+      if (r) openEdit(r);
+    }
+    if (params.get('new') || id) setParams({}, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, params]);
 
   return (
     <div>
@@ -77,10 +97,11 @@ export default function AnnouncementsManager() {
           Le bandeau fin s'affiche tout en haut de chaque page, au-dessus du menu. Une seule annonce
           active à la fois est affichée.
         </p>
+        <ListToolbar list={list} options={VISIBILITY_OPTIONS} placeholder="Rechercher une annonce…" />
         {loading ? (
           <p className="admin-empty">Chargement…</p>
-        ) : rows.length === 0 ? (
-          <p className="admin-empty">Aucune annonce pour le moment.</p>
+        ) : list.filtered.length === 0 ? (
+          <p className="admin-empty">{rows.length ? 'Aucun résultat pour cette recherche.' : 'Aucune annonce pour le moment.'}</p>
         ) : (
           <div className="admin-table-wrap">
             <table className="admin-table">
@@ -93,7 +114,7 @@ export default function AnnouncementsManager() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row) => {
+                {list.filtered.map((row) => {
                   const st = statusOf(row);
                   return (
                     <tr key={row.id}>
@@ -107,6 +128,9 @@ export default function AnnouncementsManager() {
                       </td>
                       <td>
                         <div className="admin-row-actions">
+                          <button className="admin-icon-btn" onClick={() => duplicate(row)} title="Dupliquer" aria-label="Dupliquer">
+                            <FaCopy size={12} />
+                          </button>
                           <button className="admin-icon-btn" onClick={() => openEdit(row)}>
                             <FaPenToSquare size={13} />
                           </button>

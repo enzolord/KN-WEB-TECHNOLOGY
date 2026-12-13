@@ -222,6 +222,24 @@ Console (`public/googlec2b8a00c2a1ca9e0.html`) est conservé.
 Après la mise en ligne : dans Google Search Console, soumettez
 `https://knwebtechnology.com/sitemap.xml`.
 
+## 5 sexies. Dashboard d'administration (v2)
+
+**À faire une seule fois :** Supabase → SQL Editor → coller `supabase/update-dashboard-v2.sql` → Run.
+Sans cette étape, l'admin fonctionne mais affiche un bandeau orange à la place des statistiques, du suivi des demandes et des abonnés.
+
+| Page | Ce qu'elle fait |
+|---|---|
+| Tableau de bord | Visites et demandes de la semaine (avec évolution), taux de conversion, abonnés, courbe des demandes, suivi commercial, demandes à traiter, « santé du site » (articles sans image, prix en euros manquants…), activité récente, publications programmées |
+| Statistiques | Visites, pages vues, pages les plus vues, provenance, pays, appareils, langue — mesure maison sans cookie (`src/lib/analytics.js`, table `page_views`) |
+| Demandes clients | Boîte de réception : recherche, filtres, étapes (Nouvelle → En discussion → Devis envoyé → Gagnée/Perdue), notes internes, modèles de réponse WhatsApp/email, actions groupées, export CSV |
+| Abonnés newsletter | Inscriptions du site (table `newsletter_subscribers`), courbe de croissance, copie des emails, export CSV |
+| Médiathèque | Toutes les images envoyées (bucket `media`) : glisser-déposer, copier le lien, supprimer |
+| Sauvegarde | Export JSON complet du contenu, export CSV par rubrique |
+
+Partout : recherche `Ctrl K`, menu « + Nouveau », notifications (demandes non lues, articles programmés, bannières qui expirent), recherche et filtres dans chaque tableau, bouton Visible/Masqué cliquable, duplication, confirmations et messages de succès, `Ctrl S` dans l'éditeur d'article, menu latéral réductible.
+
+Les visites de l'administrateur connecté, des robots et des aperçus de liens ne sont pas comptées.
+
 ## 6. Structure du projet
 
 ```

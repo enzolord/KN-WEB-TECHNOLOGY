@@ -1,7 +1,11 @@
-import { useState } from 'react';
-import { FaPlus, FaPenToSquare, FaTrash, FaArrowUp, FaArrowDown } from 'react-icons/fa6';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { FaPlus, FaPenToSquare, FaTrash, FaArrowUp, FaArrowDown, FaCopy } from 'react-icons/fa6';
 import { useAdminCollection } from '../useAdminCollection';
 import Modal from '../components/Modal';
+import { ListToolbar, VisibilityToggle, VISIBILITY_OPTIONS } from '../components/ui';
+import { useListFilter, visibilityFilters } from '../useListFilter';
+import { useConfirmDelete } from '../components/Feedback';
 import ImageUploadField from '../components/ImageUploadField';
 import { ServiceIcon } from '../../components/IconMap';
 
@@ -38,7 +42,10 @@ function slugify(s) {
 }
 
 export default function ServicesManager() {
-  const { rows, loading, error, create, update, remove, moveUp, moveDown } = useAdminCollection('services');
+  const { rows, loading, toggle, duplicate, error, create, update, remove, moveUp, moveDown } = useAdminCollection('services');
+  const list = useListFilter(rows, { fields: ['title', 'short_desc', 'price_label', 'slug'], filters: visibilityFilters });
+  const confirmDelete = useConfirmDelete();
+  const [params, setParams] = useSearchParams();
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(emptyForm);
@@ -94,9 +101,22 @@ export default function ServicesManager() {
   };
 
   const onDelete = async (row) => {
-    if (!window.confirm(`Supprimer le service « ${row.title} » ?`)) return;
+    if (!(await confirmDelete(`Supprimer le service « ${row.title} » ?`))) return;
     await remove(row.id);
   };
+
+  // Ouverture directe depuis le menu « Nouveau » (?new=1) ou la recherche (?edit=id).
+  useEffect(() => {
+    if (loading) return;
+    const id = params.get('edit');
+    if (params.get('new')) openCreate();
+    else if (id) {
+      const r = rows.find((x) => String(x.id) === id);
+      if (r) openEdit(r);
+    }
+    if (params.get('new') || id) setParams({}, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, params]);
 
   return (
     <div>
@@ -111,10 +131,11 @@ export default function ServicesManager() {
         </div>
 
         {error && <p style={{ color: '#ef4444', fontSize: '0.85rem' }}>{error}</p>}
+        <ListToolbar list={list} options={VISIBILITY_OPTIONS} placeholder="Rechercher un service…" />
         {loading ? (
           <p className="admin-empty">Chargement…</p>
-        ) : rows.length === 0 ? (
-          <p className="admin-empty">Aucun service pour le moment.</p>
+        ) : list.filtered.length === 0 ? (
+          <p className="admin-empty">{rows.length ? 'Aucun résultat pour cette recherche.' : 'Aucun service pour le moment.'}</p>
         ) : (
           <div className="admin-table-wrap">
             <table className="admin-table">
@@ -128,7 +149,7 @@ export default function ServicesManager() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row, i) => (
+                {list.filtered.map((row, i) => (
                   <tr key={row.id}>
                     <td>
                       <span className="icon-badge" style={{ width: 36, height: 36 }}>
@@ -141,22 +162,23 @@ export default function ServicesManager() {
                     </td>
                     <td>{row.price_label}</td>
                     <td>
-                      <span className={`admin-badge ${row.is_active ? 'ok' : 'off'}`}>
-                        {row.is_active ? 'Actif' : 'Masqué'}
-                      </span>
+                      <VisibilityToggle active={row.is_active} onToggle={() => toggle(row)} />
                     </td>
                     <td>
                       <div className="admin-row-actions">
-                        <button className="admin-icon-btn" onClick={() => moveUp(row.id)} disabled={i === 0} aria-label="Monter">
+                        <button className="admin-icon-btn" onClick={() => moveUp(row.id)} disabled={list.isFiltering || i === 0} aria-label="Monter">
                           <FaArrowUp size={12} />
                         </button>
                         <button
                           className="admin-icon-btn"
                           onClick={() => moveDown(row.id)}
-                          disabled={i === rows.length - 1}
+                          disabled={list.isFiltering || i === list.filtered.length - 1}
                           aria-label="Descendre"
                         >
                           <FaArrowDown size={12} />
+                        </button>
+                        <button className="admin-icon-btn" onClick={() => duplicate(row)} title="Dupliquer" aria-label="Dupliquer">
+                          <FaCopy size={12} />
                         </button>
                         <button className="admin-icon-btn" onClick={() => openEdit(row)} aria-label="Modifier">
                           <FaPenToSquare size={13} />

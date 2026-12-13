@@ -79,6 +79,12 @@ export default function Confidentialite() {
               Notre site utilise uniquement des cookies techniques (session) sans stockage de données
               personnelles. Aucun cookie tiers de suivi n'est déployé sans votre consentement explicite.
             </p>
+            <p>
+              Pour mesurer la fréquentation, nous enregistrons de façon anonyme les pages consultées, le
+              site d'origine, le pays (déduit par notre hébergeur, sans conserver votre adresse IP), le type
+              d'appareil et la langue. Cette mesure n'utilise aucun cookie ni aucun stockage dans votre
+              navigateur et ne permet pas de vous identifier.
+            </p>
 
             <h2>8. Modification de la politique</h2>
             <p>

@@ -1,9 +1,9 @@
 import { useState } from 'react';
+import { subscribeNewsletter } from '../lib/newsletter';
 import { FaArrowRight, FaCheck } from 'react-icons/fa6';
 
 import { useT } from '../i18n/LanguageContext';
 
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgobryya';
 
 export default function NewsletterForm({ compact = false }) {
   const [email, setEmail] = useState('');
@@ -15,12 +15,8 @@ export default function NewsletterForm({ compact = false }) {
     if (!email) return;
     setStatus('sending');
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, _subject: 'Nouvelle inscription newsletter — KN WEB' }),
-      });
-      if (res.ok) {
+      const ok = await subscribeNewsletter({ email, source: 'footer' });
+      if (ok) {
         setStatus('done');
         setEmail('');
       } else {

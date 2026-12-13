@@ -6,6 +6,8 @@ import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { CurrencyProvider } from './context/CurrencyContext';
+import { useLanguage } from './i18n/LanguageContext';
+import { trackPageView } from './lib/analytics';
 
 import Layout from './components/Layout';
 import Home from './pages/Home';
@@ -43,6 +45,10 @@ const SettingsPage = lazy(() => import('./admin/pages/SettingsPage'));
 const PartnersManager = lazy(() => import('./admin/pages/PartnersManager'));
 const HeroImagesManager = lazy(() => import('./admin/pages/HeroImagesManager'));
 const TestimonialsManager = lazy(() => import('./admin/pages/TestimonialsManager'));
+const AnalyticsPage = lazy(() => import('./admin/pages/AnalyticsPage'));
+const SubscribersPage = lazy(() => import('./admin/pages/SubscribersPage'));
+const MediaLibrary = lazy(() => import('./admin/pages/MediaLibrary'));
+const BackupPage = lazy(() => import('./admin/pages/BackupPage'));
 
 function AdminSplash() {
   return (
@@ -50,6 +56,18 @@ function AdminSplash() {
       <div className="admin-spinner" />
     </div>
   );
+}
+
+function PageViewTracker() {
+  const { pathname } = useLocation();
+  const { lang } = useLanguage();
+  useEffect(() => {
+    // Laisse le temps à la page (et à son <title>) de se charger.
+    const t = setTimeout(() => trackPageView(pathname, lang), 400);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+  return null;
 }
 
 function ScrollToTop() {
@@ -92,6 +110,7 @@ export default function App() {
           <AuthProvider>
             <BrowserRouter>
               <ScrollToTop />
+              <PageViewTracker />
               <Routes>
                 {/* Public site */}
                 <Route element={<Layout />}>
@@ -139,6 +158,10 @@ export default function App() {
                   <Route path="hero-images" element={Admin(HeroImagesManager)} />
                   <Route path="testimonials" element={Admin(TestimonialsManager)} />
                   <Route path="settings" element={Admin(SettingsPage)} />
+                  <Route path="analytics" element={Admin(AnalyticsPage)} />
+                  <Route path="subscribers" element={Admin(SubscribersPage)} />
+                  <Route path="media" element={Admin(MediaLibrary)} />
+                  <Route path="backup" element={Admin(BackupPage)} />
                 </Route>
               </Routes>
             </BrowserRouter>

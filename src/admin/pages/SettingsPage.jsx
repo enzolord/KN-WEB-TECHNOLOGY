@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useToast } from '../components/Feedback';
 import { getSupabase } from '../../lib/supabaseClient';
 
 const SOCIAL_KEYS = ['facebook', 'instagram', 'linkedin', 'tiktok'];
@@ -9,6 +10,7 @@ export default function SettingsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const toast = useToast();
 
   useEffect(() => {
     (async () => {
@@ -33,6 +35,7 @@ export default function SettingsPage() {
     ]);
     setSaving(false);
     setSaved(true);
+    toast.success('Réglages enregistrés');
     setTimeout(() => setSaved(false), 3000);
   };
 
