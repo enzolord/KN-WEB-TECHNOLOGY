@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
+import * as m from 'framer-motion/m';
 import { FaBars, FaXmark, FaChevronDown, FaChevronRight, FaArrowRight } from 'react-icons/fa6';
 import { mainNav } from '../data/nav';
 import { useServices } from '../hooks/useContent';
@@ -74,7 +75,7 @@ export default function Navbar() {
                 </button>
                 <AnimatePresence>
                   {megaOpen && (
-                    <motion.div
+                    <m.div
                       className="mega-panel"
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -97,7 +98,7 @@ export default function Navbar() {
                       <Link to="/solutions" className="mega-footer link-arrow">
                         {t('nav.allSolutions')} <FaArrowRight size={12} />
                       </Link>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>
@@ -137,7 +138,7 @@ export default function Navbar() {
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             key="backdrop"
             className="mobile-backdrop"
             aria-hidden="true"
@@ -149,7 +150,7 @@ export default function Navbar() {
           />
         )}
         {mobileOpen && (
-          <motion.div
+          <m.div
             key="panel"
             className="mobile-panel"
             initial={{ opacity: 0, height: 0 }}
@@ -175,7 +176,7 @@ export default function Navbar() {
                       </button>
                       <AnimatePresence initial={false}>
                         {mobileSolutionsOpen && (
-                          <motion.div
+                          <m.div
                             className="mobile-services"
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: 'auto' }}
@@ -195,7 +196,7 @@ export default function Navbar() {
                             <Link to="/solutions" className="mobile-service-all">
                               {t('nav.allSolutionsShort')} <FaArrowRight size={12} />
                             </Link>
-                          </motion.div>
+                          </m.div>
                         )}
                       </AnimatePresence>
                     </li>
@@ -230,7 +231,7 @@ export default function Navbar() {
                 </Link>
               </div>
             </nav>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

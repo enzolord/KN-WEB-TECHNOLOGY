@@ -32,7 +32,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-col">
-          <h4>{t('footer.solutions')}</h4>
+          <h2>{t('footer.solutions')}</h2>
           <ul>
             {footerLinks.solutions.map((l) => (
               <li key={l.path}>
@@ -43,7 +43,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-col">
-          <h4>{t('footer.company')}</h4>
+          <h2>{t('footer.company')}</h2>
           <ul>
             {footerLinks.entreprise.map((l) => (
               <li key={l.path}>
@@ -54,7 +54,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-col footer-contact-col">
-          <h4>{t('footer.contact')}</h4>
+          <h2>{t('footer.contact')}</h2>
           <ul className="footer-contact-list">
             <li>
               <FaLocationDot size={14} /> {settings.contact.address}
@@ -68,11 +68,11 @@ export default function Footer() {
             </li>
           </ul>
           <div className="footer-social" aria-label={t('a11y.socialNetworks')}>
-            {SOCIAL_ORDER.map((name) => (
+            {SOCIAL_ORDER.filter((name) => social[name]).map((name) => (
               <a
                 key={name}
-                href={social[name] || '#'}
-                target={social[name] ? '_blank' : undefined}
+                href={social[name]}
+                target="_blank"
                 rel="noopener noreferrer"
                 aria-label={name}
                 className="footer-social-link"

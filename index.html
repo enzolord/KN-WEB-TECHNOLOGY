@@ -12,14 +12,11 @@
 
     <meta name="theme-color" content="#fbfbfe" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-    <title>KN WEB &amp; TECHNOLOGY — Agence Digitale Cameroun</title>
-    <meta
-      name="description"
-      content="Agence digitale basée à Édéa, Cameroun, avec interventions à Douala et Yaoundé. Création de sites web, e-commerce Mobile Money, WhatsApp Business, référencement Google. Livraison 3–5 jours, devis gratuit."
-    />
+    <title data-seo>KN WEB &amp; TECHNOLOGY — Agence Digitale Cameroun</title>
+    <meta data-seo name="description" content="Agence digitale basée à Édéa, Cameroun, avec interventions à Douala et Yaoundé. Création de sites web, e-commerce Mobile Money, WhatsApp Business, référencement Google. Livraison 3–5 jours, devis gratuit." />
 
     <!-- Applies the saved theme (and language) before React mounts, avoiding a flash of the wrong theme -->
     <script>
@@ -32,7 +29,10 @@
         document.documentElement.setAttribute('data-theme', theme);
         // Same idea for the UI language (FR by default, EN if chosen before)
         try {
-          if (localStorage.getItem('kn-lang') === 'en') document.documentElement.setAttribute('lang', 'en');
+          if (localStorage.getItem('kn-lang') === 'en') {
+            document.documentElement.setAttribute('lang', 'en');
+            document.documentElement.classList.add('kn-wait');
+          }
         } catch (e) {}
       })();
     </script>

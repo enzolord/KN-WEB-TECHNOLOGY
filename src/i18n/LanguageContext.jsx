@@ -1,6 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import fr from './fr';
-import en from './en';
 
 /**
  * Lightweight UI dictionary (FR/EN).
@@ -20,7 +19,9 @@ export const LANGUAGES = [
   { code: 'en', label: 'EN', name: 'English', locale: 'en_US' },
 ];
 
-const DICTIONARIES = { fr, en };
+// English is downloaded on demand (see loadLanguage).
+const DICTIONARIES = { fr };
+const LOADERS = { en: () => import('./en') };
 const DEFAULT_LANG = 'fr';
 const STORAGE_KEY = 'kn-lang';
 
@@ -33,6 +34,23 @@ function getInitialLang() {
     /* ignore (private mode, etc.) */
   }
   return DEFAULT_LANG;
+}
+
+/** Makes sure a dictionary is available. */
+async function loadLanguage(code) {
+  if (DICTIONARIES[code] || !LOADERS[code]) return;
+  DICTIONARIES[code] = (await LOADERS[code]()).default;
+}
+
+/** Called before the first render, so English visitors never see French
+ *  flash. Returns the language that will be displayed. */
+export async function preloadStoredLanguage() {
+  try {
+    await loadLanguage(window.localStorage.getItem(STORAGE_KEY));
+  } catch {
+    /* storage or network unavailable: French is used */
+  }
+  return getInitialLang();
 }
 
 function lookup(dict, key) {
@@ -76,8 +94,17 @@ export function LanguageProvider({ children }) {
     }
   }, [lang]);
 
+  // Set by index.html while the English page is getting ready
+  useLayoutEffect(() => document.documentElement.classList.remove('kn-wait'), []);
+
   const setLang = useCallback((next) => {
-    if (DICTIONARIES[next]) setLangState(next);
+    loadLanguage(next)
+      .then(() => {
+        if (DICTIONARIES[next]) setLangState(next);
+      })
+      .catch(() => {
+        /* network unavailable: keep the current language */
+      });
   }, []);
 
   const t = useCallback((key, vars) => translate(lang, key, vars), [lang]);

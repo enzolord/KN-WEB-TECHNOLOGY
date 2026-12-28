@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FaCircleCheck, FaTriangleExclamation, FaPaperPlane } from 'react-icons/fa6';
-import { getSupabase, isSupabaseConfigured } from '../lib/supabaseClient';
+import { isSupabaseConfigured } from '../lib/supabaseClient';
+import { publicInsert } from '../lib/publicApi';
 import { services } from '../data/services';
 import { useT } from '../i18n/LanguageContext';
 
@@ -22,7 +23,7 @@ export default function ContactForm({ source = 'contact_page' }) {
     const tasks = [];
 
     if (isSupabaseConfigured) {
-      tasks.push(getSupabase().then((supabase) => supabase.from('contact_messages').insert({ ...form, source }).then((r) => { if (r.error) throw r.error; })));
+      tasks.push(publicInsert('contact_messages', { ...form, source }));
     }
 
     tasks.push(

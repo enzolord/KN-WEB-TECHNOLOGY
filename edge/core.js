@@ -6,8 +6,9 @@
  *   - le sitemap.xml à jour,
  *   - ou index.html enrichi : <title>, meta description, canonical, Open Graph,
  *     JSON-LD et le texte réel de la page dans <div id="root">.
- * React remplace ensuite ce contenu au chargement : l'expérience visiteur ne
- * change pas, mais les moteurs de recherche voient tout dès la première réponse.
+ * React remplace ensuite ce contenu au chargement.
+ * Si la page a été pré-rendue pendant le build (dist/prerender) et que son
+ * contenu n'a pas changé depuis, c'est elle qui est renvoyée : plus rapide.
  *
  * Fonctionne avec fetch() uniquement (pas de SDK) → compatible Netlify Edge,
  * Vercel Edge, Cloudflare Workers.
@@ -25,9 +26,6 @@ const STATIC_PATHS = [
   ['/comment-nous-travaillons', '0.6', 'monthly'],
   ['/blog', '0.8', 'daily'],
   ['/contact', '0.7', 'monthly'],
-  ['/mentions-legales', '0.2', 'yearly'],
-  ['/politique-confidentialite', '0.2', 'yearly'],
-  ['/cgv', '0.2', 'yearly'],
 ];
 
 const esc = (s = '') =>
@@ -74,6 +72,7 @@ async function articlePage(env, slug) {
   const title = a.seo_title || a.title;
   const description = a.seo_description || a.excerpt || '';
   return {
+    version: a.updated_at,
     title: `${title} | ${SITE_NAME}`,
     description,
     canonical: `${SITE_URL}/blog/${a.slug}`,
@@ -87,7 +86,7 @@ async function articlePage(env, slug) {
       datePublished: a.published_at,
       dateModified: a.updated_at || a.published_at,
       author: { '@type': 'Organization', name: SITE_NAME },
-      image: a.image_url,
+      image: a.image_url ? new URL(a.image_url, SITE_URL).href : undefined,
     },
     body: `<article><h1>${esc(a.title)}</h1><p>${esc(a.excerpt || '')}</p>${markdownToHtml(a.content_md)}</article>`,
   };
@@ -99,6 +98,7 @@ async function servicePage(env, slug) {
   if (!s) return null;
   const features = Array.isArray(s.features) ? s.features : [];
   return {
+    version: s.updated_at,
     title: `${s.title} | ${SITE_NAME}`,
     description: s.meta_description || s.short_desc || '',
     canonical: `${SITE_URL}/solutions/${s.slug}`,
@@ -118,28 +118,27 @@ async function servicePage(env, slug) {
 }
 
 function inject(html, p) {
-  // data-rh : react-helmet-async remplace ces balises au lieu de les dupliquer
+  // data-seo : balises retirées par src/components/Seo.jsx quand React ajoute les siennes
   const head = [
-    `<title data-rh="true">${esc(p.title)}</title>`,
-    `<meta data-rh="true" name="description" content="${esc(p.description)}" />`,
-    `<link data-rh="true" rel="canonical" href="${esc(p.canonical)}" />`,
-    `<meta data-rh="true" property="og:type" content="${p.type}" />`,
-    `<meta data-rh="true" property="og:site_name" content="${SITE_NAME}" />`,
-    `<meta data-rh="true" property="og:title" content="${esc(p.title)}" />`,
-    `<meta data-rh="true" property="og:description" content="${esc(p.description)}" />`,
-    `<meta data-rh="true" property="og:url" content="${esc(p.canonical)}" />`,
-    `<meta data-rh="true" property="og:image" content="${esc(p.image)}" />`,
-    `<meta data-rh="true" name="twitter:card" content="summary_large_image" />`,
-    `<meta data-rh="true" name="twitter:title" content="${esc(p.title)}" />`,
-    `<meta data-rh="true" name="twitter:description" content="${esc(p.description)}" />`,
-    `<meta data-rh="true" name="twitter:image" content="${esc(p.image)}" />`,
-    `<script data-rh="true" type="application/ld+json">${JSON.stringify(p.jsonLd).replace(/</g, '\\u003c')}</script>`,
+    `<title data-seo>${esc(p.title)}</title>`,
+    `<meta data-seo name="description" content="${esc(p.description)}" />`,
+    `<link data-seo rel="canonical" href="${esc(p.canonical)}" />`,
+    `<meta data-seo property="og:type" content="${p.type}" />`,
+    `<meta data-seo property="og:site_name" content="${SITE_NAME}" />`,
+    `<meta data-seo property="og:title" content="${esc(p.title)}" />`,
+    `<meta data-seo property="og:description" content="${esc(p.description)}" />`,
+    `<meta data-seo property="og:url" content="${esc(p.canonical)}" />`,
+    `<meta data-seo property="og:image" content="${esc(p.image)}" />`,
+    `<meta data-seo name="twitter:card" content="summary_large_image" />`,
+    `<meta data-seo name="twitter:title" content="${esc(p.title)}" />`,
+    `<meta data-seo name="twitter:description" content="${esc(p.description)}" />`,
+    `<meta data-seo name="twitter:image" content="${esc(p.image)}" />`,
+    `<script data-seo type="application/ld+json">${JSON.stringify(p.jsonLd).replace(/</g, '\\u003c')}</script>`,
   ].join('\n    ');
   return html
-    .replace(/<title>[\s\S]*?<\/title>/i, '')
-    .replace(/<meta\s+name="description"[^>]*>/i, '')
-    .replace('</head>', `    ${head}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${p.body}</div>`);
+    .replace(/^.*data-seo[^>]*>.*\n/gm, '')
+    .replace('</head>', () => `    ${head}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${p.body}</div>`);
 }
 
 async function sitemap(env) {
@@ -160,25 +159,53 @@ async function sitemap(env) {
     .join('\n')}\n</urlset>\n`;
 }
 
+const html = (body, status = 200) =>
+  new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': CACHE } });
+
+/** Page pré-rendue pendant le build, ou null. */
+async function prerendered(origin, type, slug) {
+  const res = await fetch(new URL(`/prerender/${type}/${encodeURIComponent(slug)}.html`, origin));
+  const text = res.ok ? await res.text() : '';
+  // Certains hébergeurs renvoient la coquille pour un fichier absent
+  if (!text.includes(`data-path="/${type}/${slug}"`)) return null;
+  return { text, version: text.match(/<meta name="kn-version" content="([^"]*)">/)?.[1] };
+}
+
+const shell = async (origin) => (await fetch(new URL('/app.html', origin))).text();
+
 /**
  * @returns {Promise<Response|null>} null = laisser l'hébergeur servir le SPA normalement
  */
 export async function handle(pathname, origin, env) {
-  if (!env?.SUPABASE_URL || !env?.SUPABASE_ANON_KEY) return null;
+  const configured = Boolean(env?.SUPABASE_URL && env?.SUPABASE_ANON_KEY);
   try {
     if (pathname === '/sitemap.xml') {
+      if (!configured) return null;
       return new Response(await sitemap(env), {
         headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': CACHE },
       });
     }
     const m = pathname.match(/^\/(blog|solutions)\/([^/]+)\/?$/);
     if (!m) return null;
-    const page = m[1] === 'blog' ? await articlePage(env, decodeURIComponent(m[2])) : await servicePage(env, decodeURIComponent(m[2]));
-    if (!page) return null;
-    const shell = await (await fetch(new URL('/index.html', origin))).text();
-    return new Response(inject(shell, page), {
-      headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': CACHE },
-    });
+    const [, type, rawSlug] = m;
+    const slug = decodeURIComponent(rawSlug);
+
+    const livePage = () => (type === 'blog' ? articlePage(env, slug) : servicePage(env, slug));
+    const [saved, live] = await Promise.all([
+      prerendered(origin, type, slug),
+      // undefined = Supabase ne répond pas ; null = ce contenu n'est pas en ligne
+      configured
+        ? livePage().catch((err) => {
+            console.error('[seo-edge]', err.message);
+          })
+        : undefined,
+    ]);
+
+    if (live) return html(saved?.version === live.version ? saved.text : inject(await shell(origin), live));
+    // Une page sans version vient du contenu local (Supabase vide ou absent au build)
+    if (saved && (live === undefined || !saved.version)) return html(saved.text);
+    if (live === null) return html(await shell(origin), 404);
+    return null;
   } catch (err) {
     console.error('[seo-edge]', err.message);
     return null; // en cas de souci, le site continue de fonctionner normalement

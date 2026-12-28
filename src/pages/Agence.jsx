@@ -16,7 +16,7 @@ import equipe5 from '../assets/images/equipe/equipe5.webp';
 import equipe3 from '../assets/images/equipe/equipe3.webp';
 import equipe2 from '../assets/images/equipe/equipe2.webp';
 import equipe1 from '../assets/images/equipe/equipe1.webp';
-import logoFull from '../assets/images/logo/logo-full.webp';
+import logoFull from '../assets/images/logo/logo-full-640.webp';
 
 import './Agence.css';
 
@@ -24,13 +24,14 @@ const sliderImages = [equipe5, equipe3, equipe2, equipe1];
 
 export default function Agence() {
   const { data: team } = useTeam();
-  const [active, setActive] = useState(0);
+  const [tick, setTick] = useState(0);
+  const active = tick % sliderImages.length;
   const t = useT();
   const values = t('agency.values');
   const methodSteps = t('agency.methodSteps');
 
   useEffect(() => {
-    const id = setInterval(() => setActive((a) => (a + 1) % sliderImages.length), 3500);
+    const id = setInterval(() => setTick((n) => n + 1), 3500);
     return () => clearInterval(id);
   }, []);
 
@@ -68,7 +69,14 @@ export default function Agence() {
           </Reveal>
           <Reveal direction="left" className="hero-image">
             {sliderImages.map((src, i) => (
-              <img key={src} src={src} alt={t('agency.teamPhotoAlt')} className={i === active ? 'active' : ''} loading="lazy" />
+              <img
+                key={src}
+                // Only the current photo and the next one are downloaded
+                src={i <= tick + 1 ? src : undefined}
+                alt={t('agency.teamPhotoAlt')}
+                className={i === active ? 'active' : ''}
+                loading="lazy"
+              />
             ))}
           </Reveal>
         </div>

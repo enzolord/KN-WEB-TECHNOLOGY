@@ -72,7 +72,7 @@
   box-shadow: 0 16px 36px -18px rgba(10, 12, 30, 0.4);
 }
 
-.constellation-node h4 {
+.constellation-node h3 {
   font-size: 0.92rem;
   margin: 0.2rem 0 0.3rem;
 }
@@ -124,7 +124,7 @@
     border-radius: 14px;
     padding: 0.9rem 1.1rem;
   }
-  .constellation-mobile-item h4 {
+  .constellation-mobile-item h3 {
     font-size: 0.95rem;
     margin: 0.2rem 0 0.3rem;
   }

@@ -15,7 +15,7 @@ export default function ArticleBody({ article }) {
     return (
       <div className="article-body">
         {article.content.map((block, i) => {
-          if (block.type === 'h3') return <h3 key={i}>{block.text}</h3>;
+          if (block.type === 'h3') return <h2 key={i}>{block.text}</h2>;
           if (block.type === 'p')
             return <p key={i} dangerouslySetInnerHTML={{ __html: block.text }} />;
           if (block.type === 'ul')

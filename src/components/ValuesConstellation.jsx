@@ -105,7 +105,7 @@ export default function ValuesConstellation({ values, vision, missionStatement }
               delay={0.1 + i * 0.08}
             >
               <span className="constellation-node-tag">{n.label}</span>
-              <h4>{n.title}</h4>
+              <h3>{n.title}</h3>
               <p>{n.text}</p>
             </Reveal>
           ))}
@@ -116,7 +116,7 @@ export default function ValuesConstellation({ values, vision, missionStatement }
         {positions.map((n) => (
           <Reveal as="div" key={`m-${n.key}`} className={`constellation-mobile-item constellation-node-${n.kind}`}>
             <span className="constellation-node-tag">{n.label}</span>
-            <h4>{n.title}</h4>
+            <h3>{n.title}</h3>
             <p>{n.text}</p>
           </Reveal>
         ))}

@@ -1,6 +1,10 @@
 # Configuration Apache pour héberger le site React sur un hébergement mutualisé (LWS, cPanel…)
 # À uploader tel quel à la racine (public_html) avec le contenu de dist/.
 
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
@@ -78,11 +82,17 @@
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # 3. Application monopage : toute URL qui n'est pas un vrai fichier renvoie index.html
-  # (indispensable pour que /blog/mon-article ou /admin fonctionnent au rechargement)
+  # 3. Pages pré-rendues (voir scripts/prerender.mjs), servies sans « / » final
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+[^/])$ /$1/index.html [L]
+  RewriteCond %{DOCUMENT_ROOT}/prerender/$1.html -f
+  RewriteRule ^((blog|solutions)/[^/]+)/?$ /prerender/$1.html [L]
+
+  # 4. Toute autre URL qui n'est pas un vrai fichier renvoie app.html
+  # (indispensable pour que /admin ou un nouvel article fonctionnent au rechargement)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ /index.html [L]
+  RewriteRule ^ /app.html [L]
 </IfModule>
 
 # Compression

@@ -1,7 +1,8 @@
 // Inscription newsletter : enregistrée dans Supabase (table
 // newsletter_subscribers, visible dans /admin → Abonnés) ET envoyée à
 // Formspree (notification email). Réussit si l'un des deux a fonctionné.
-import { getSupabase, isSupabaseConfigured } from './supabaseClient';
+import { isSupabaseConfigured } from './supabaseClient';
+import { publicInsert } from './publicApi';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgobryya';
 
@@ -11,12 +12,9 @@ export async function subscribeNewsletter({ email, name = '', source = 'site', s
 
   if (isSupabaseConfigured) {
     tasks.push(
-      getSupabase().then(async (supabase) => {
-        const { error } = await supabase
-          .from('newsletter_subscribers')
-          .insert({ email: clean, name: name.trim() || null, source });
+      publicInsert('newsletter_subscribers', { email: clean, name: name.trim() || null, source }).catch((error) => {
         // 23505 = déjà inscrit : c'est un succès pour le visiteur.
-        if (error && error.code !== '23505') throw error;
+        if (error.code !== '23505') throw error;
       })
     );
   }

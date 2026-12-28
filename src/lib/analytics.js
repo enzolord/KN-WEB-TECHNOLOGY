@@ -6,7 +6,8 @@
 //  - ignorés : robots, pages /admin, aperçus locaux.
 // Les données vont dans la table Supabase « page_views » (voir
 // supabase/update-dashboard-v2.sql). Si la table n'existe pas, rien ne casse.
-import { getSupabase, isSupabaseConfigured } from './supabaseClient';
+import { isSupabaseConfigured } from './supabaseClient';
+import { publicInsert } from './publicApi';
 import { getCountry } from './geo';
 
 const BOT_RE = /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|whatsapp|bingpreview|google-inspectiontool/i;
@@ -55,8 +56,8 @@ export async function trackPageView(path, lang) {
   const first = lastPath === null;
   lastPath = path;
   try {
-    const [supabase, country] = await Promise.all([getSupabase(), getCountry()]);
-    const { error } = await supabase.from('page_views').insert({
+    const country = await getCountry();
+    await publicInsert('page_views', {
       path: path.slice(0, 300),
       referrer: first ? referrerHost() : null,
       country,
@@ -64,9 +65,9 @@ export async function trackPageView(path, lang) {
       lang: (lang || 'fr').slice(0, 5),
       session_id: visitId,
     });
+  } catch (error) {
+    // Les statistiques ne doivent jamais gêner la navigation.
     // Table absente (SQL pas encore exécuté) : on arrête d'essayer.
-    if (error && /page_views|relation|schema cache/i.test(error.message || '')) disabled = true;
-  } catch {
-    /* les statistiques ne doivent jamais gêner la navigation */
+    if (/page_views|relation|schema cache/i.test(error?.message || '')) disabled = true;
   }
 }

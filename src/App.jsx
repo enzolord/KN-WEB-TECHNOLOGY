@@ -1,6 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { HelmetProvider } from 'react-helmet-async';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, matchPath, useLocation } from 'react-router-dom';
 
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
@@ -10,20 +9,47 @@ import { useLanguage } from './i18n/LanguageContext';
 import { trackPageView } from './lib/analytics';
 
 import Layout from './components/Layout';
-import Home from './pages/Home';
-const Solutions = lazy(() => import('./pages/Solutions'));
-const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
-const Agence = lazy(() => import('./pages/Agence'));
-const Projets = lazy(() => import('./pages/Projets'));
-const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
-const Process = lazy(() => import('./pages/Process'));
-const Blog = lazy(() => import('./pages/Blog'));
-const BlogArticle = lazy(() => import('./pages/BlogArticle'));
-const Contact = lazy(() => import('./pages/Contact'));
-const MentionsLegales = lazy(() => import('./pages/legal/MentionsLegales'));
-const Confidentialite = lazy(() => import('./pages/legal/Confidentialite'));
-const Cgv = lazy(() => import('./pages/legal/Cgv'));
-const NotFound = lazy(() => import('./pages/NotFound'));
+// Public pages, by route. Each one is its own chunk.
+const PAGES = [
+  ['/', 'src/pages/Home.jsx', () => import('./pages/Home')],
+  ['/solutions', 'src/pages/Solutions.jsx', () => import('./pages/Solutions')],
+  ['/solutions/:slug', 'src/pages/ServiceDetail.jsx', () => import('./pages/ServiceDetail')],
+  ['/agence', 'src/pages/Agence.jsx', () => import('./pages/Agence')],
+  ['/projets', 'src/pages/Projets.jsx', () => import('./pages/Projets')],
+  ['/projets/:slug', 'src/pages/ProjectDetail.jsx', () => import('./pages/ProjectDetail')],
+  ['/comment-nous-travaillons', 'src/pages/Process.jsx', () => import('./pages/Process')],
+  ['/blog', 'src/pages/Blog.jsx', () => import('./pages/Blog')],
+  ['/blog/:slug', 'src/pages/BlogArticle.jsx', () => import('./pages/BlogArticle')],
+  ['/contact', 'src/pages/Contact.jsx', () => import('./pages/Contact')],
+  ['/mentions-legales', 'src/pages/legal/MentionsLegales.jsx', () => import('./pages/legal/MentionsLegales')],
+  ['/politique-confidentialite', 'src/pages/legal/Confidentialite.jsx', () => import('./pages/legal/Confidentialite')],
+  ['/cgv', 'src/pages/legal/Cgv.jsx', () => import('./pages/legal/Cgv')],
+  ['*', 'src/pages/NotFound.jsx', () => import('./pages/NotFound')],
+].map(([path, source, load]) => ({ path, source, ...lazyPage(load) }));
+
+// Like React.lazy, except that a page already preloaded renders at once. A
+// prerendered page needs that: its HTML must match the very first render.
+function lazyPage(load) {
+  let Loaded = null;
+  const preload = () =>
+    load().then((module) => {
+      Loaded = module.default;
+      return module;
+    });
+  const Lazy = lazy(preload);
+  function Page() {
+    const [Component] = useState(() => Loaded || Lazy);
+    return <Component />;
+  }
+  return { Page, preload };
+}
+
+/** Downloads the page of a URL. Returns its source file. */
+export async function preloadPage(pathname) {
+  const page = PAGES.find(({ path }) => matchPath(path, pathname));
+  await page.preload();
+  return page.source;
+}
 
 // The whole /admin dashboard is code-split into its own chunk so public
 // visitors never download it — only someone who navigates to /admin does.
@@ -101,74 +127,62 @@ function Admin(Component) {
   );
 }
 
-export default function App() {
+/** `Router` is only replaced for prerendering (src/entry-server.jsx). */
+export default function App({ Router = BrowserRouter, routerProps }) {
   return (
-    <HelmetProvider>
-      <ThemeProvider>
-        <LanguageProvider>
-          <CurrencyProvider>
-          <AuthProvider>
-            <BrowserRouter>
-              <ScrollToTop />
-              <PageViewTracker />
-              <Routes>
-                {/* Public site */}
-                <Route element={<Layout />}>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/solutions" element={<Solutions />} />
-                  <Route path="/solutions/:slug" element={<ServiceDetail />} />
-                  <Route path="/agence" element={<Agence />} />
-                  <Route path="/projets" element={<Projets />} />
-                  <Route path="/projets/:slug" element={<ProjectDetail />} />
-                  <Route path="/comment-nous-travaillons" element={<Process />} />
-                  <Route path="/blog" element={<Blog />} />
-                  <Route path="/blog/:slug" element={<BlogArticle />} />
-                  <Route path="/contact" element={<Contact />} />
-                  <Route path="/mentions-legales" element={<MentionsLegales />} />
-                  <Route path="/politique-confidentialite" element={<Confidentialite />} />
-                  <Route path="/cgv" element={<Cgv />} />
-                  <Route path="*" element={<NotFound />} />
-                </Route>
+    <ThemeProvider>
+      <LanguageProvider>
+        <CurrencyProvider>
+        <AuthProvider>
+          <Router {...routerProps}>
+            <ScrollToTop />
+            <PageViewTracker />
+            <Routes>
+              {/* Public site */}
+              <Route element={<Layout />}>
+                {PAGES.map(({ path, Page }) => (
+                  <Route key={path} path={path} element={<Page />} />
+                ))}
+              </Route>
 
-                {/* Admin dashboard (lazy-loaded, protected) */}
-                <Route path="/admin/login" element={Admin(AdminLogin)} />
-                <Route path="/admin/setup" element={Admin(AdminSetup)} />
-                <Route
-                  path="/admin"
-                  element={
-                    <Suspense fallback={<AdminSplash />}>
-                      <ProtectedRoute>
-                        <AdminLayout />
-                      </ProtectedRoute>
-                    </Suspense>
-                  }
-                >
-                  <Route index element={Admin(Dashboard)} />
-                  <Route path="blog" element={Admin(BlogManager)} />
-                  <Route path="blog/new" element={Admin(BlogEditor)} />
-                  <Route path="blog/:id" element={Admin(BlogEditor)} />
-                  <Route path="services" element={Admin(ServicesManager)} />
-                  <Route path="team" element={Admin(TeamManager)} />
-                  <Route path="projects" element={Admin(ProjectsManager)} />
-                  <Route path="banners" element={Admin(BannersManager)} />
-                  <Route path="announcements" element={Admin(AnnouncementsManager)} />
-                  <Route path="faq" element={Admin(FaqManager)} />
-                  <Route path="messages" element={Admin(MessagesInbox)} />
-                  <Route path="partners" element={Admin(PartnersManager)} />
-                  <Route path="hero-images" element={Admin(HeroImagesManager)} />
-                  <Route path="testimonials" element={Admin(TestimonialsManager)} />
-                  <Route path="settings" element={Admin(SettingsPage)} />
-                  <Route path="analytics" element={Admin(AnalyticsPage)} />
-                  <Route path="subscribers" element={Admin(SubscribersPage)} />
-                  <Route path="media" element={Admin(MediaLibrary)} />
-                  <Route path="backup" element={Admin(BackupPage)} />
-                </Route>
-              </Routes>
-            </BrowserRouter>
-          </AuthProvider>
-          </CurrencyProvider>
-        </LanguageProvider>
-      </ThemeProvider>
-    </HelmetProvider>
+              {/* Admin dashboard (lazy-loaded, protected) */}
+              <Route path="/admin/login" element={Admin(AdminLogin)} />
+              <Route path="/admin/setup" element={Admin(AdminSetup)} />
+              <Route
+                path="/admin"
+                element={
+                  <Suspense fallback={<AdminSplash />}>
+                    <ProtectedRoute>
+                      <AdminLayout />
+                    </ProtectedRoute>
+                  </Suspense>
+                }
+              >
+                <Route index element={Admin(Dashboard)} />
+                <Route path="blog" element={Admin(BlogManager)} />
+                <Route path="blog/new" element={Admin(BlogEditor)} />
+                <Route path="blog/:id" element={Admin(BlogEditor)} />
+                <Route path="services" element={Admin(ServicesManager)} />
+                <Route path="team" element={Admin(TeamManager)} />
+                <Route path="projects" element={Admin(ProjectsManager)} />
+                <Route path="banners" element={Admin(BannersManager)} />
+                <Route path="announcements" element={Admin(AnnouncementsManager)} />
+                <Route path="faq" element={Admin(FaqManager)} />
+                <Route path="messages" element={Admin(MessagesInbox)} />
+                <Route path="partners" element={Admin(PartnersManager)} />
+                <Route path="hero-images" element={Admin(HeroImagesManager)} />
+                <Route path="testimonials" element={Admin(TestimonialsManager)} />
+                <Route path="settings" element={Admin(SettingsPage)} />
+                <Route path="analytics" element={Admin(AnalyticsPage)} />
+                <Route path="subscribers" element={Admin(SubscribersPage)} />
+                <Route path="media" element={Admin(MediaLibrary)} />
+                <Route path="backup" element={Admin(BackupPage)} />
+              </Route>
+            </Routes>
+          </Router>
+        </AuthProvider>
+        </CurrencyProvider>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }

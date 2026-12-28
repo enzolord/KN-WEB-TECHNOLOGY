@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FaXmark } from 'react-icons/fa6';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
+import * as m from 'framer-motion/m';
 import { useBanners } from '../hooks/useContent';
 import { useT } from '../i18n/LanguageContext';
 import './PromoBanner.css';
@@ -34,7 +35,7 @@ export default function PromoBanner({ placement = 'home_top' }) {
   return (
     <AnimatePresence>
       {banner && (
-        <motion.div
+        <m.div
           className={`promo-banner theme-${banner.theme || 'brand'}`}
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -56,7 +57,7 @@ export default function PromoBanner({ placement = 'home_top' }) {
               <FaXmark size={14} />
             </button>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

@@ -58,6 +58,7 @@ export default function Blog() {
             ))}
           </Reveal>
 
+          <h2 className="visually-hidden">{t('nav.blog')}</h2>
           {filtered.length === 0 ? (
             <p className="admin-empty">{t('blog.empty')}</p>
           ) : (

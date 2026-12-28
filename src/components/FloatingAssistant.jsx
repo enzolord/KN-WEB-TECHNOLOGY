@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
+import * as m from 'framer-motion/m';
 import { FaRobot, FaXmark, FaPaperPlane, FaWhatsapp } from 'react-icons/fa6';
 import { useServices, useFaqs, useSettings } from '../hooks/useContent';
 import { waLink } from '../data/services';
@@ -30,7 +31,7 @@ export default function FloatingAssistant() {
   const scrollRef = useRef(null);
 
   const { data: services } = useServices();
-  const { data: faqs } = useFaqs();
+  const { data: faqs } = useFaqs({ enabled: open });
   const settings = useSettings();
 
   // Build a lightweight, keyword-matched knowledge base from the site's own
@@ -170,7 +171,7 @@ export default function FloatingAssistant() {
 
   return (
     <>
-      <motion.button
+      <m.button
         type="button"
         className="ai-float-btn"
         onClick={() => setOpen((v) => !v)}
@@ -182,11 +183,11 @@ export default function FloatingAssistant() {
         whileTap={{ scale: 0.94 }}
       >
         {open ? <FaXmark size={20} /> : <FaRobot size={22} />}
-      </motion.button>
+      </m.button>
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             className="ai-chat-panel"
             initial={{ opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -207,15 +208,15 @@ export default function FloatingAssistant() {
             </div>
 
             <div className="ai-chat-body" ref={scrollRef}>
-              {messages.map((m, i) => (
-                <div key={i} className={`ai-msg ai-msg-${m.role}`}>
-                  <p>{messageText(m)}</p>
-                  {m.link && (
-                    <Link to={m.link} className="ai-msg-link" onClick={() => setOpen(false)}>
-                      {t(m.linkKey || 'common.learnMore')}
+              {messages.map((msg, i) => (
+                <div key={i} className={`ai-msg ai-msg-${msg.role}`}>
+                  <p>{messageText(msg)}</p>
+                  {msg.link && (
+                    <Link to={msg.link} className="ai-msg-link" onClick={() => setOpen(false)}>
+                      {t(msg.linkKey || 'common.learnMore')}
                     </Link>
                   )}
-                  {m.whatsapp && (
+                  {msg.whatsapp && (
                     <a
                       href={waLink(t('assistant.waMessage'))}
                       target="_blank"
@@ -259,7 +260,7 @@ export default function FloatingAssistant() {
                 <FaPaperPlane size={14} />
               </button>
             </form>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

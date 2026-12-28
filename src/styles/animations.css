@@ -45,3 +45,24 @@
   0% { background-position: -400px 0; }
   100% { background-position: 400px 0; }
 }
+
+/* Scroll reveal (components/Reveal.jsx) */
+[data-reveal='hidden'] {
+  opacity: 0 !important;
+  transform: translate3d(var(--reveal-x), var(--reveal-y), 0) !important;
+}
+[data-reveal='shown'] {
+  transition: opacity var(--reveal-duration) var(--ease-out) var(--reveal-delay),
+    transform var(--reveal-duration) var(--ease-out) var(--reveal-delay) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal='hidden'] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* English visitors: the prerendered page is in French, wait for the translation */
+.kn-wait #root {
+  visibility: hidden;
+}

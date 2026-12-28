@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { FaArrowUpRightFromSquare, FaArrowRight, FaWhatsapp, FaTriangleExclamation, FaLightbulb } from 'react-icons/fa6';
-import Seo from '../components/Seo';
+import Seo, { absoluteUrl, breadcrumb } from '../components/Seo';
 import Reveal from '../components/Reveal';
 import HeroBackdrop from '../components/HeroBackdrop';
 import { useProject } from '../hooks/useContent';
@@ -21,13 +21,14 @@ export default function ProjectDetail() {
   const serviceSlug = CATEGORY_TO_SERVICE[project.category];
   const gallery = project.gallery && project.gallery.length ? project.gallery : [project.image];
 
-  const jsonLd = {
+  const projectLd = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
     name: project.title,
     description: project.description,
-    image: project.image,
+    image: absoluteUrl(project.image),
   };
+  const jsonLd = [projectLd, breadcrumb(['Projets', '/projets'], [project.title, `/projets/${project.slug}`])];
 
   return (
     <>
@@ -35,6 +36,7 @@ export default function ProjectDetail() {
         title={`${project.title} — ${t('projectDetail.seoSuffix')}`}
         description={project.description}
         path={`/projets/${project.slug}`}
+        image={project.image}
         jsonLd={jsonLd}
       />
 

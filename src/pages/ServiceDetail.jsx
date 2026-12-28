@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { FaCheck, FaArrowRight, FaWhatsapp } from 'react-icons/fa6';
-import Seo from '../components/Seo';
+import Seo, { breadcrumb } from '../components/Seo';
 import Reveal from '../components/Reveal';
 import { ServiceIcon } from '../components/IconMap';
 import HeroBackdrop from '../components/HeroBackdrop';
@@ -23,7 +23,7 @@ export default function ServiceDetail() {
 
   const related = services.filter((s) => s.slug !== slug).slice(0, 4);
 
-  const jsonLd = {
+  const serviceLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: service.title,
@@ -34,6 +34,7 @@ export default function ServiceDetail() {
       ? { '@type': 'Offer', price: service.priceValue, priceCurrency: 'XAF' }
       : undefined,
   };
+  const jsonLd = [serviceLd, breadcrumb(['Solutions', '/solutions'], [service.title, `/solutions/${service.slug}`])];
 
   return (
     <>
@@ -64,7 +65,7 @@ export default function ServiceDetail() {
             </div>
           </Reveal>
           <Reveal direction="left" className="svc-hero-img">
-            <img src={service.image} alt={service.title} loading="eager" width="700" height="525" />
+            <img src={service.image} alt={service.title} loading="eager" fetchPriority="high" width="700" height="525" />
           </Reveal>
         </div>
       </section>
