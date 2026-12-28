@@ -1,5 +1,5 @@
-const url = (import.meta.env.VITE_SUPABASE_URL || '').trim();
-const anonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
+export const url = (import.meta.env.VITE_SUPABASE_URL || '').trim();
+export const anonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
 
 /**
  * Checks the Supabase URL before using it. A wrong URL (typically the site's
@@ -45,9 +45,8 @@ if (supabaseConfigError && typeof console !== 'undefined') {
   console.error(`[Supabase] Configuration invalide — ${supabaseConfigError}`);
 }
 
-// The Supabase SDK (~55 KB gzip) is loaded on demand, and only when the
-// project is actually configured. Without Supabase, the public site never
-// downloads it and runs on the local fallback content in `src/data`.
+// Public pages use plain REST calls (src/lib/publicApi.js). The Supabase SDK
+// (~55 KB gzip) is only loaded for the admin area and signed-in sessions.
 let clientPromise = null;
 
 export function getSupabase() {

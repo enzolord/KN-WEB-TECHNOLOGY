@@ -4,7 +4,7 @@ import Seo from '../components/Seo';
 import Reveal from '../components/Reveal';
 import ArticleBody from '../components/ArticleBody';
 import BlogCard from '../components/BlogCard';
-import { useArticles } from '../hooks/useContent';
+import { useArticle } from '../hooks/useContent';
 import { blogCategories } from '../data/blog';
 import { useLanguage } from '../i18n/LanguageContext';
 import { formatArticleDate } from '../lib/articleMeta';
@@ -12,12 +12,11 @@ import './BlogArticle.css';
 
 export default function BlogArticle() {
   const { slug } = useParams();
-  const { data: articles, loading } = useArticles();
-  const article = articles.find((a) => a.slug === slug);
+  const { article, articles, loading, contentLoading } = useArticle(slug);
   const { t, has, lang } = useLanguage();
 
   if (!loading && !article) return <Navigate to="/blog" replace />;
-  if (!article) return null;
+  if (!article) return <div style={{ minHeight: '100vh' }} />;
 
   const related = articles.filter((a) => a.slug !== slug && a.category === article.category).slice(0, 3);
 
@@ -83,7 +82,7 @@ export default function BlogArticle() {
               </p>
             )}
             {/* Long-form content stays in its original language (French) */}
-            <ArticleBody article={article} />
+            {contentLoading ? <div style={{ minHeight: '60vh' }} /> : <ArticleBody article={article} />}
           </Reveal>
         </div>
       </section>

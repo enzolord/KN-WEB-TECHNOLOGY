@@ -21,7 +21,7 @@ export default function Layout() {
       <AnnouncementBar />
       <Navbar />
       <main id="main-content">
-        <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
+        <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
           <Outlet />
         </Suspense>
       </main>

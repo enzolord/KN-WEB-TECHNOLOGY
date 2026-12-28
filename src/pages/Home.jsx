@@ -20,7 +20,7 @@ import { useT } from '../i18n/LanguageContext';
 import Rich from '../i18n/Rich';
 
 import ceoImg from '../assets/images/equipe/Moi_.webp';
-import logoFull from '../assets/images/logo/logo-full.webp';
+import logoFull from '../assets/images/logo/logo-full-640.webp';
 
 import './Home.css';
 
@@ -29,25 +29,27 @@ function HereHighlight({ children }) {
   return <em style={{ fontStyle: 'normal', color: 'var(--primary)' }}>{children}</em>;
 }
 
-function useFrameRotator(count, interval = 4000) {
-  const [active, setActive] = useState(0);
+// Returns how many frames have been shown since the page opened.
+function useFrameRotator(interval = 4000) {
+  const [tick, setTick] = useState(0);
   useEffect(() => {
-    const id = setInterval(() => setActive((a) => (a + 1) % count), interval);
+    const id = setInterval(() => setTick((n) => n + 1), interval);
     return () => clearInterval(id);
-  }, [count, interval]);
-  return active;
+  }, [interval]);
+  return tick;
 }
 
 export default function Home() {
   const { data: services } = useServices();
   const { data: projects } = useProjects();
-  const { data: articles } = useArticles();
+  const { data: articles } = useArticles({ limit: 3 });
   const { data: heroImages } = useHeroImages();
   const settings = useSettings();
   const t = useT();
   const methodSteps = t('home.method.steps');
   const agencyValues = t('home.agency.values');
-  const activeFrame = useFrameRotator(heroImages.length);
+  const frameTick = useFrameRotator();
+  const activeFrame = frameTick % heroImages.length;
 
   // Address shown in the mock browser bar: the project's real domain when the
   // caption matches a project, otherwise the caption itself.
@@ -145,10 +147,12 @@ export default function Home() {
                 {heroImages.map((frame, i) => (
                   <img
                     key={frame.id}
-                    src={frame.image}
+                    // Only the current frame and the next one are downloaded
+                    src={i <= frameTick + 1 ? frame.image : undefined}
                     alt={frame.caption || ''}
                     className={`frame-img ${i === activeFrame ? 'is-active' : ''}`}
-                    loading={i === 0 ? 'eager' : 'lazy'}
+                    loading="eager"
+                    fetchPriority={i === 0 ? 'high' : 'low'}
                     width="900"
                     height="450"
                   />

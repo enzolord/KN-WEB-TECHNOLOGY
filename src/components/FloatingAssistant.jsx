@@ -30,7 +30,7 @@ export default function FloatingAssistant() {
   const scrollRef = useRef(null);
 
   const { data: services } = useServices();
-  const { data: faqs } = useFaqs();
+  const { data: faqs } = useFaqs({ enabled: open });
   const settings = useSettings();
 
   // Build a lightweight, keyword-matched knowledge base from the site's own
