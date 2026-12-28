@@ -26,7 +26,7 @@ export default function TestimonialsMarquee() {
       <div className="marquee-fade marquee-fade-right" />
       <div className={`marquee-track ${shouldMarquee ? 'is-scrolling' : 'is-static'}`}>
         {track.map((t, i) => (
-          <article className="testimonial-card" key={`${t.id}-${i}`}>
+          <article className="testimonial-card" key={`${t.id}-${i}`} aria-hidden={i >= testimonials.length || undefined}>
             <FaQuoteLeft className="testimonial-quote-icon" size={20} />
             {/* Stars only when the client actually gave a rating */}
             {t.rating >= 1 && (

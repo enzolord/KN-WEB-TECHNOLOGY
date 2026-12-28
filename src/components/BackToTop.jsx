@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
+import * as m from 'framer-motion/m';
 import { FaArrowUp } from 'react-icons/fa6';
 import { useT } from '../i18n/LanguageContext';
 import './BackToTop.css';
@@ -20,7 +21,7 @@ export default function BackToTop() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.button
+        <m.button
           type="button"
           className="back-to-top-float"
           onClick={scrollTop}
@@ -33,7 +34,7 @@ export default function BackToTop() {
           whileTap={{ scale: 0.92 }}
         >
           <FaArrowUp size={16} />
-        </motion.button>
+        </m.button>
       )}
     </AnimatePresence>
   );

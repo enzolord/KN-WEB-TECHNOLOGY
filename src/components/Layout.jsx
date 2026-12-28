@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { LazyMotion } from 'framer-motion';
 import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar';
 import { useT } from '../i18n/LanguageContext';
@@ -10,10 +11,12 @@ import CookieConsent from './CookieConsent';
 import FloatingAssistant from './FloatingAssistant';
 import { WhatsAppFloat, ScrollProgress } from './FloatingWidgets';
 
+const loadMotion = () => import('../lib/motionFeatures').then((module) => module.default);
+
 export default function Layout() {
   const t = useT();
   return (
-    <>
+    <LazyMotion features={loadMotion}>
       <ScrollProgress />
       <a href="#main-content" className="skip-link">
         {t('a11y.skipLink')}
@@ -31,6 +34,6 @@ export default function Layout() {
       <FloatingAssistant />
       <WhatsAppFloat />
       <CookieConsent />
-    </>
+    </LazyMotion>
   );
 }

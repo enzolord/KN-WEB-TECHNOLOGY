@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import fr from './fr';
 
 /**
@@ -42,13 +42,15 @@ async function loadLanguage(code) {
   DICTIONARIES[code] = (await LOADERS[code]()).default;
 }
 
-/** Called before the first render, so English visitors never see French flash. */
+/** Called before the first render, so English visitors never see French
+ *  flash. Returns the language that will be displayed. */
 export async function preloadStoredLanguage() {
   try {
     await loadLanguage(window.localStorage.getItem(STORAGE_KEY));
   } catch {
     /* storage or network unavailable: French is used */
   }
+  return getInitialLang();
 }
 
 function lookup(dict, key) {
@@ -91,6 +93,9 @@ export function LanguageProvider({ children }) {
       /* ignore */
     }
   }, [lang]);
+
+  // Set by index.html while the English page is getting ready
+  useLayoutEffect(() => document.documentElement.classList.remove('kn-wait'), []);
 
   const setLang = useCallback((next) => {
     loadLanguage(next)

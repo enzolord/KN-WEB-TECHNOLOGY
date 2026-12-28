@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useState, useCallback } from 'react';
 
 const DEFAULT_THEME = 'light';
 
@@ -29,7 +29,9 @@ function remember(theme) {
 }
 
 export function ThemeProvider({ children }) {
-  const [theme, setThemeState] = useState(getInitialTheme);
+  // Starts like the prerendered HTML; the stored choice is applied before paint
+  const [theme, setThemeState] = useState(DEFAULT_THEME);
+  useLayoutEffect(() => setThemeState(getInitialTheme()), []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);

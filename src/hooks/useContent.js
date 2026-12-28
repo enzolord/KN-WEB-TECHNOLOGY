@@ -10,14 +10,20 @@ import { partners as staticPartners } from '../data/partners';
 import { heroImages as staticHeroImages } from '../data/heroImages';
 import { testimonials as staticTestimonials } from '../data/testimonials';
 import { resolveReadTime } from '../lib/articleMeta';
+import { fromSnapshot } from '../lib/snapshot';
 
 /**
- * Generic hook: starts with the local seed data (so the page is never empty,
- * SSR/prerender always has real content, and the site works before Supabase
- * is configured), then swaps in live data from Supabase once it arrives.
+ * Generic hook: starts with the content saved in the prerendered page, or with
+ * the local seed data (so the page is never empty and the site works before
+ * Supabase is configured), then swaps in live data once it arrives.
  */
-function useSupabaseCollection({ table, fallback, mapRow, order, filterRows, params, enabled = true }) {
-  const [data, setData] = useState(fallback);
+function useSupabaseCollection({ table, fallback, mapRow, order, filterRows, params, enabled = true, snapshotKey = table }) {
+  const [data, setData] = useState(() => {
+    const rows = enabled && fromSnapshot(snapshotKey);
+    if (!rows) return fallback;
+    const usable = filterRows ? rows.filter(filterRows) : rows;
+    return mapRow ? usable.map(mapRow) : usable;
+  });
   const [loading, setLoading] = useState(isSupabaseConfigured);
   const [source, setSource] = useState(isSupabaseConfigured ? 'loading' : 'fallback');
 
@@ -135,6 +141,9 @@ export function useProject(slug) {
   return { project, loading };
 }
 
+/** Number of articles on the homepage. */
+export const HOME_ARTICLES = 3;
+
 const isLive = (r) => r.status === 'published' && (!r.published_at || new Date(r.published_at).getTime() <= Date.now());
 
 const mapArticle = (r) => ({
@@ -159,8 +168,10 @@ const mapArticle = (r) => ({
  * `limit` keeps only the most recent ones.
  */
 export function useArticles({ limit } = {}) {
+  const snapshotKey = limit ? `articles:${limit}` : 'articles';
   const { data, loading, source } = useSupabaseCollection({
     table: 'articles',
+    snapshotKey,
     fallback: staticArticles,
     order: { column: 'published_at', ascending: false },
     params: {
@@ -177,14 +188,16 @@ export function useArticles({ limit } = {}) {
 
   // Reading times left empty in /admin are computed from the text, which is
   // fetched afterwards so that it never delays the list itself.
-  const [readTimes, setReadTimes] = useState({});
+  const [readTimes, setReadTimes] = useState(() =>
+    Object.fromEntries((fromSnapshot(snapshotKey) || []).map((r) => [r.id, r.read_time]))
+  );
   const missing = source === 'supabase' ? data.filter((a) => !a.readTime).map((a) => a.id).join(',') : '';
   useEffect(() => {
     if (!missing) return;
     let cancelled = false;
     publicSelect('articles', { select: 'id,content_md', id: `in.(${missing})` })
       .then((rows) => {
-        if (!cancelled) setReadTimes(Object.fromEntries(rows.map((r) => [r.id, resolveReadTime(r)])));
+        if (!cancelled) setReadTimes((prev) => ({ ...prev, ...Object.fromEntries(rows.map((r) => [r.id, resolveReadTime(r)])) }));
       })
       .catch(() => {
         /* the badge is simply not shown */
@@ -206,9 +219,14 @@ function currentMinute() {
 /** One article with its body. `contentLoading` is true until the body is there. */
 export function useArticle(slug) {
   const { data: articles, loading: listLoading } = useArticles();
-  const [full, setFull] = useState(null); // { slug, article?, content? }
+  const [full, setFull] = useState(() => {
+    // { slug, article?, content? }
+    const saved = fromSnapshot(`article:${slug}`);
+    return saved ? { slug, article: saved.row && mapArticle(saved.row), content: saved.content } : null;
+  });
 
   useEffect(() => {
+    if (!isSupabaseConfigured && fromSnapshot(`article:${slug}`)) return;
     let cancelled = false;
     (async () => {
       let row;
@@ -323,8 +341,16 @@ const DEFAULT_SETTINGS = {
   social: { facebook: '', instagram: '', linkedin: '', tiktok: '' },
 };
 
+function mergeSettings(rows) {
+  const merged = { ...DEFAULT_SETTINGS };
+  rows.forEach((row) => {
+    merged[row.key] = { ...merged[row.key], ...row.value };
+  });
+  return merged;
+}
+
 export function useSettings() {
-  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+  const [settings, setSettings] = useState(() => mergeSettings(fromSnapshot('site_settings') || []));
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -332,11 +358,7 @@ export function useSettings() {
     (async () => {
       const data = await publicSelect('site_settings', { select: 'key,value' }).catch(() => null);
       if (cancelled || !data) return;
-      const merged = { ...DEFAULT_SETTINGS };
-      data.forEach((row) => {
-        merged[row.key] = { ...merged[row.key], ...row.value };
-      });
-      setSettings(merged);
+      setSettings(mergeSettings(data));
     })();
     return () => {
       cancelled = true;

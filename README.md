@@ -89,9 +89,15 @@ npm run build
 
 Déployez le contenu de `dist/`. Pensez à renseigner les variables d'environnement
 `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` dans les réglages de votre
-hébergeur. Configurez également une redirection SPA (`/* → /index.html`,
-généralement automatique sur Netlify/Vercel) pour que les URL comme
-`/blog/mon-article` fonctionnent au rechargement.
+hébergeur. Configurez également une redirection SPA (`/* → /app.html`, déjà prête pour
+Netlify, Vercel et Apache) pour que les URL comme `/admin` fonctionnent au
+rechargement.
+
+Le build écrit aussi le **HTML complet des pages publiques**
+(`scripts/prerender.mjs`), avec le contenu Supabase du moment : la page s'affiche
+avant le chargement du JavaScript, puis React rafraîchit le contenu en direct.
+Un contenu modifié dans `/admin` peut donc apparaître avec un léger décalage sur
+les pages de liste, jusqu'au prochain déploiement.
 
 ### Hébergement mutualisé par FTP (LWS, cPanel…)
 
@@ -121,7 +127,7 @@ Il suffit de définir deux variables d'environnement chez l'hébergeur :
 | Hébergement | Fichiers utilisés | À faire |
 |---|---|---|
 | **Netlify** | `netlify/edge-functions/seo.js` | Rien d'autre : détecté automatiquement. |
-| **Vercel** | `api/seo.js` + `vercel.json` | Supprimer `public/sitemap.xml` (un fichier statique prend le pas sur la route dynamique). |
+| **Vercel** | `api/seo.js` + `vercel.json` | Rien d'autre : le build écarte `sitemap.xml`, gardé en secours. |
 | **Cloudflare** (gratuit, se place devant *n'importe quel* hébergeur, Namecheap inclus) | `edge/cloudflare-worker.js` | Déployer le Worker, ajouter les routes `/blog/*`, `/solutions/*`, `/sitemap.xml`. |
 | **Hébergement classique seul** (cPanel…) | `supabase/functions/sitemap` | Sitemap dynamique uniquement : `supabase functions deploy sitemap --no-verify-jwt`, puis pointer la ligne `Sitemap:` de `robots.txt` vers l'URL de la fonction. Le HTML enrichi des articles n'est pas possible sans code serveur : préférez Cloudflare. |
 
@@ -259,6 +265,7 @@ supabase/
   seed.sql          Contenu de démarrage (à exécuter après schema.sql)
 scripts/
   generate-sitemap.mjs
+  prerender.mjs     HTML des pages publiques, écrit à la fin du build
 edge/               SEO à la demande (core.js + adaptateur Cloudflare)
 netlify/, api/      Adaptateurs Netlify et Vercel
 public/
@@ -271,7 +278,7 @@ public/
   admin en chargement différé (code-splitting), polices avec `preconnect`.
 - **Mode sombre/clair** : géré via variables CSS (`data-theme` sur `<html>`),
   mémorisé dans `localStorage`, sans flash au chargement.
-- **SEO** : balises meta/OG par page (`react-helmet-async`), données
+- **SEO** : balises meta/OG par page, données
   structurées Schema.org (LocalBusiness, Service, Article, FAQPage),
   `sitemap.xml` régénérable, `robots.txt`.
 - **Formulaire de contact** : enregistre chaque message dans Supabase

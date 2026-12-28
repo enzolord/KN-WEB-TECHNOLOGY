@@ -9,6 +9,6 @@ export default async function handler(request) {
   const env = { SUPABASE_URL: process.env.SUPABASE_URL, SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY };
   const res = await handle(path, url.origin, env);
   if (res) return res;
-  // Repli : le SPA classique
-  return fetch(new URL('/index.html', url.origin));
+  // Repli : sitemap du dernier build, ou le SPA classique
+  return fetch(new URL(path === '/sitemap.xml' ? '/sitemap-static.xml' : '/app.html', url.origin));
 }

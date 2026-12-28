@@ -64,7 +64,7 @@ export default function Contact() {
                   <div className="info-icon">
                     <FaLocationDot size={16} />
                   </div>
-                  <h3 className="info-title">{t('contact.agencyTitle')}</h3>
+                  <h2 className="info-title">{t('contact.agencyTitle')}</h2>
                 </div>
                 <p>{t('contact.agencyText')}</p>
                 <ul className="contact-list">
@@ -88,7 +88,7 @@ export default function Contact() {
                   <div className="info-icon">
                     <FaClock size={16} />
                   </div>
-                  <h3 className="info-title">{t('contact.hoursTitle')}</h3>
+                  <h2 className="info-title">{t('contact.hoursTitle')}</h2>
                 </div>
                 <ul className="contact-list">
                   <li>

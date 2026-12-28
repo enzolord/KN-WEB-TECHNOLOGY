@@ -14,7 +14,7 @@ import StatCounter from '../components/StatCounter';
 import ContactForm from '../components/ContactForm';
 import HeroBackdrop from '../components/HeroBackdrop';
 
-import { useServices, useProjects, useArticles, useSettings, useHeroImages } from '../hooks/useContent';
+import { useServices, useProjects, useArticles, useSettings, useHeroImages, HOME_ARTICLES } from '../hooks/useContent';
 import { waLink } from '../data/services';
 import { useT } from '../i18n/LanguageContext';
 import Rich from '../i18n/Rich';
@@ -42,13 +42,15 @@ function useFrameRotator(interval = 4000) {
 export default function Home() {
   const { data: services } = useServices();
   const { data: projects } = useProjects();
-  const { data: articles } = useArticles({ limit: 3 });
+  const { data: articles } = useArticles({ limit: HOME_ARTICLES });
   const { data: heroImages } = useHeroImages();
   const settings = useSettings();
   const t = useT();
   const methodSteps = t('home.method.steps');
   const agencyValues = t('home.agency.values');
   const frameTick = useFrameRotator();
+  const [preloadNext, setPreloadNext] = useState(false);
+  useEffect(() => setPreloadNext(true), []);
   const activeFrame = frameTick % heroImages.length;
 
   // Address shown in the mock browser bar: the project's real domain when the
@@ -68,7 +70,7 @@ export default function Home() {
   };
 
   const featuredProjects = projects.slice(0, 3);
-  const latestArticles = articles.slice(0, 3);
+  const latestArticles = articles.slice(0, HOME_ARTICLES);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -80,6 +82,7 @@ export default function Home() {
     address: { '@type': 'PostalAddress', addressLocality: 'Édéa', addressRegion: 'Littoral', addressCountry: 'CM' },
     areaServed: ['Édéa', 'Douala', 'Yaoundé', 'Cameroun'],
     priceRange: '$$',
+    sameAs: Object.values(settings.social || {}).filter(Boolean),
   };
 
   return (
@@ -147,8 +150,8 @@ export default function Home() {
                 {heroImages.map((frame, i) => (
                   <img
                     key={frame.id}
-                    // Only the current frame and the next one are downloaded
-                    src={i <= frameTick + 1 ? frame.image : undefined}
+                    // Only the current frame is downloaded, then the next one
+                    src={i <= frameTick + (preloadNext ? 1 : 0) ? frame.image : undefined}
                     alt={frame.caption || ''}
                     className={`frame-img ${i === activeFrame ? 'is-active' : ''}`}
                     loading="eager"
@@ -272,14 +275,14 @@ export default function Home() {
               <div className="val-item">
                 <div className="val-n">M</div>
                 <div>
-                  <h4>{t('home.agency.missionTitle')}</h4>
+                  <h3>{t('home.agency.missionTitle')}</h3>
                   <p>{t('home.agency.missionText')}</p>
                 </div>
               </div>
               <div className="val-item">
                 <div className="val-n">V</div>
                 <div>
-                  <h4>{t('home.agency.visionTitle')}</h4>
+                  <h3>{t('home.agency.visionTitle')}</h3>
                   <p>{t('home.agency.visionText')}</p>
                 </div>
               </div>
@@ -297,7 +300,7 @@ export default function Home() {
                 <div className="val-item" key={v.title}>
                   <div className="val-n">{i + 1}</div>
                   <div>
-                    <h4>{v.title}</h4>
+                    <h3>{v.title}</h3>
                     <p>{v.desc}</p>
                   </div>
                 </div>

@@ -28,9 +28,6 @@ const STATIC_PATHS = [
   { path: '/comment-nous-travaillons', priority: '0.6', changefreq: 'monthly' },
   { path: '/blog', priority: '0.8', changefreq: 'daily' },
   { path: '/contact', priority: '0.7', changefreq: 'monthly' },
-  { path: '/mentions-legales', priority: '0.2', changefreq: 'yearly' },
-  { path: '/politique-confidentialite', priority: '0.2', changefreq: 'yearly' },
-  { path: '/cgv', priority: '0.2', changefreq: 'yearly' },
 ];
 
 async function fetchDynamicPaths() {

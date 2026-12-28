@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { FaArrowLeft, FaRegClock, FaArrowRight } from 'react-icons/fa6';
-import Seo from '../components/Seo';
+import Seo, { SITE_URL, absoluteUrl, breadcrumb } from '../components/Seo';
 import Reveal from '../components/Reveal';
 import ArticleBody from '../components/ArticleBody';
 import BlogCard from '../components/BlogCard';
@@ -20,18 +20,26 @@ export default function BlogArticle() {
 
   const related = articles.filter((a) => a.slug !== slug && a.category === article.category).slice(0, 3);
 
-  const jsonLd = {
+  const articleLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
+    mainEntityOfPage: `${SITE_URL}/blog/${article.slug}`,
+    inLanguage: 'fr',
     headline: article.title,
     description: article.seoDescription || article.excerpt,
     ...(article.publishedAt && {
       datePublished: new Date(article.publishedAt).toISOString(),
       dateModified: new Date(article.updatedAt || article.publishedAt).toISOString(),
     }),
-    author: { '@type': 'Organization', name: 'KN WEB & TECHNOLOGY' },
-    image: article.image,
+    author: { '@type': 'Organization', name: 'KN WEB & TECHNOLOGY', url: SITE_URL },
+    publisher: {
+      '@type': 'Organization',
+      name: 'KN WEB & TECHNOLOGY',
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/web-app-manifest-512x512.png` },
+    },
+    image: absoluteUrl(article.image),
   };
+  const jsonLd = [articleLd, breadcrumb(['Blog', '/blog'], [article.title, `/blog/${article.slug}`])];
 
   return (
     <>
@@ -71,7 +79,7 @@ export default function BlogArticle() {
 
           {article.image && (
             <Reveal delay={0.1} className="article-cover">
-              <img src={article.image} alt={article.title} loading="eager" width="900" height="500" />
+              <img src={article.image} alt={article.title} loading="eager" fetchPriority="high" width="900" height="500" />
             </Reveal>
           )}
 

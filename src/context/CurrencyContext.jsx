@@ -1,5 +1,5 @@
 import { getCountry } from '../lib/geo';
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 
 /**
  * Tarifs selon la localisation du visiteur :
@@ -64,10 +64,17 @@ function currencyFromTimezone() {
 }
 
 export function CurrencyProvider({ children }) {
-  const manual = typeof window !== 'undefined' ? readStorage('localStorage', CHOICE_KEY) : null;
-  const [currency, setCurrencyState] = useState(manual === 'EUR' || manual === 'XAF' ? manual : 'XAF');
-  const [hasManualChoice, setHasManualChoice] = useState(manual === 'EUR' || manual === 'XAF');
+  const [currency, setCurrencyState] = useState('XAF');
+  const [hasManualChoice, setHasManualChoice] = useState(false);
   const [detectionFailed, setDetectionFailed] = useState(false);
+
+  // After the first render, which must match the prerendered HTML
+  useLayoutEffect(() => {
+    const manual = readStorage('localStorage', CHOICE_KEY);
+    if (manual !== 'EUR' && manual !== 'XAF') return;
+    setCurrencyState(manual);
+    setHasManualChoice(true);
+  }, []);
 
   useEffect(() => {
     if (hasManualChoice) return undefined;

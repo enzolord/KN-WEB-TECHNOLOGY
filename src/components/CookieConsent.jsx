@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
+import * as m from 'framer-motion/m';
 import { FaCookieBite } from 'react-icons/fa6';
 import { useT } from '../i18n/LanguageContext';
 import './CookieConsent.css';
@@ -33,7 +34,7 @@ export default function CookieConsent() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div
+        <m.div
           className="cookie-consent"
           role="dialog"
           aria-live="polite"
@@ -57,7 +58,7 @@ export default function CookieConsent() {
               {t('cookies.accept')}
             </button>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

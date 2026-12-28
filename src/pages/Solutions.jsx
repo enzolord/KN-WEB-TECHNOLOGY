@@ -38,6 +38,7 @@ export default function Solutions() {
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
+          <h2 className="visually-hidden">{t('nav.solutions')}</h2>
           <div className="grid-auto">
             {services.map((s, i) => (
               <ServiceCard key={s.slug} service={s} index={i} />

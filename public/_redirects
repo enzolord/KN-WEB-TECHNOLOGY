@@ -54,5 +54,5 @@ https://www.knwebtechnology.com/*  https://knwebtechnology.com/:splat  301!
 /assistant.html  /  301!
 /CGV.html  /cgv  301!
 
-# Application monopage
-/*    /index.html   200
+# Pages sans HTML pré-rendu (admin, projets récents…)
+/*    /app.html   200

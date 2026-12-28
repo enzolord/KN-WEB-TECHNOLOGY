@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import * as m from 'framer-motion/m';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { waLink } from '../data/services';
 import { useT } from '../i18n/LanguageContext';
@@ -8,7 +8,7 @@ import './FloatingWidgets.css';
 export function WhatsAppFloat() {
   const t = useT();
   return (
-    <motion.a
+    <m.a
       href={waLink(t('common.waDefaultMessage'))}
       target="_blank"
       rel="noopener noreferrer"
@@ -22,7 +22,7 @@ export function WhatsAppFloat() {
     >
       <span className="wa-float-ring" />
       <FaWhatsapp size={26} />
-    </motion.a>
+    </m.a>
   );
 }
 

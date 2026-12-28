@@ -1,61 +1,87 @@
-import { motion } from 'framer-motion';
+import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 
-const DIRECTIONS = {
-  up: { y: 28, x: 0 },
-  down: { y: -28, x: 0 },
-  left: { x: 28, y: 0 },
-  right: { x: -28, y: 0 },
-  none: { x: 0, y: 0 },
+const OFFSETS = {
+  up: ['0px', '28px'],
+  down: ['0px', '-28px'],
+  left: ['28px', '0px'],
+  right: ['-28px', '0px'],
+  none: ['0px', '0px'],
 };
 
+// One observer shared by every Reveal of the page.
+const callbacks = new WeakMap();
+let observer;
+function observe(el, callback) {
+  observer ??= new IntersectionObserver(
+    (entries) => entries.forEach((e) => callbacks.get(e.target)?.(e.isIntersecting)),
+    { rootMargin: '0px 0px -8% 0px' }
+  );
+  callbacks.set(el, callback);
+  observer.observe(el);
+  return () => {
+    callbacks.delete(el);
+    observer.unobserve(el);
+  };
+}
+
+const noSubscription = () => () => {};
+/** True only while React takes over a prerendered page. */
+function useIsHydrating() {
+  return useSyncExternalStore(noSubscription, () => false, () => true);
+}
+
 /**
- * Smooth scroll-triggered reveal animation, used throughout the site.
- * Wraps framer-motion's whileInView so a single import handles fade + slide.
+ * Smooth scroll-triggered reveal animation, used throughout the site
+ * (styles: [data-reveal] in animations.css).
+ * The HTML is always visible: prerendered pages show up at once, and only
+ * what is still below the screen gets hidden, then revealed on scroll.
  */
 export default function Reveal({
   children,
-  as = 'div',
+  as: Tag = 'div',
   direction = 'up',
   delay = 0,
   duration = 0.7,
-  amount = 0.2,
-  once = true,
-  className,
   ...rest
 }) {
-  const MotionTag = motion[as] || motion.div;
-  const offset = DIRECTIONS[direction] || DIRECTIONS.up;
+  const ref = useRef(null);
+  const hydrating = useIsHydrating();
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const [x, y] = OFFSETS[direction] || OFFSETS.up;
+    let timer;
+    const hide = () => {
+      el.style.setProperty('--reveal-x', x);
+      el.style.setProperty('--reveal-y', y);
+      el.style.setProperty('--reveal-delay', `${delay}s`);
+      el.style.setProperty('--reveal-duration', `${duration}s`);
+      el.dataset.reveal = 'hidden';
+    };
+    if (!hydrating) hide();
+
+    const stop = observe(el, (visible) => {
+      if (!visible) {
+        if (!el.dataset.reveal) hide();
+        return;
+      }
+      stop();
+      if (!el.dataset.reveal) return;
+      el.dataset.reveal = 'shown';
+      // Hand the element back to its own CSS transitions (hover effects…)
+      timer = setTimeout(() => delete el.dataset.reveal, (delay + duration) * 1000 + 100);
+    });
+    return () => {
+      stop();
+      clearTimeout(timer);
+    };
+    // Runs once per element: the animation never replays.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
-    <MotionTag
-      className={className}
-      initial={{ opacity: 0, ...offset }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once, amount }}
-      transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
-      {...rest}
-    >
+    <Tag ref={ref} {...rest}>
       {children}
-    </MotionTag>
+    </Tag>
   );
 }
-
-export function Stagger({ children, className, delay = 0, gap = 0.08, ...rest }) {
-  return (
-    <motion.div
-      className={className}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ staggerChildren: gap, delayChildren: delay }}
-      {...rest}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-export const staggerItem = {
-  hidden: { opacity: 0, y: 22 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-};

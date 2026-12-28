@@ -72,6 +72,7 @@ export default function Projets() {
             ))}
           </Reveal>
 
+          <h2 className="visually-hidden">{t('nav.projects')}</h2>
           {filtered.length === 0 ? (
             <p className="admin-empty">{t('projects.empty')}</p>
           ) : (
